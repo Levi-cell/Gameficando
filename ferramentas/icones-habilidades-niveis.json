@@ -1,0 +1,671 @@
+{
+  "4408": {
+    "url": "https://lineage2wiki.org/interlude/skill/4408/hp-increase-x2/",
+    "levels": {
+      "1": {
+        "name": "HP Increase (1x)",
+        "file": null
+      },
+      "2": {
+        "name": "HP Medium-High",
+        "file": null
+      },
+      "3": {
+        "name": "HP Medium-High",
+        "file": null
+      },
+      "4": {
+        "name": "HP High",
+        "file": null
+      },
+      "5": {
+        "name": "HP High",
+        "file": null
+      },
+      "6": {
+        "name": "HP Very High",
+        "file": null
+      },
+      "7": {
+        "name": "HP Very High",
+        "file": null
+      },
+      "8": {
+        "name": "HP Increase (1/4x)",
+        "file": "skill4381.png"
+      },
+      "9": {
+        "name": "HP Increase (1/2x)",
+        "file": "skill4311.png"
+      },
+      "10": {
+        "name": "HP Increase (2x)",
+        "file": "skill4303.png"
+      },
+      "11": {
+        "name": "HP Increase (3x)",
+        "file": "skill4304.png"
+      },
+      "12": {
+        "name": "HP Increase (4x)",
+        "file": "skill4305.png"
+      },
+      "13": {
+        "name": "HP Increase (5x)",
+        "file": "skill4306.png"
+      },
+      "14": {
+        "name": "HP Increase (6x)",
+        "file": "skill4307.png"
+      },
+      "15": {
+        "name": "HP Increase (7x)",
+        "file": "skill4308.png"
+      },
+      "16": {
+        "name": "HP Increase (8x)",
+        "file": "skill4309.png"
+      },
+      "17": {
+        "name": "HP Increase (9x)",
+        "file": "skill4310.png"
+      },
+      "18": {
+        "name": "HP Increase (10x)",
+        "file": "skill4408_x10.png"
+      },
+      "19": {
+        "name": "HP Increase (11x)",
+        "file": "skill4408_x11.png"
+      },
+      "20": {
+        "name": "HP Increase (12x)",
+        "file": "skill4408_x12.png"
+      }
+    }
+  },
+  "4410": {
+    "url": "https://lineage2wiki.org/interlude/skill/4410/slightly-strong-p-atk/",
+    "levels": {
+      "1": {
+        "name": "Extremely Weak P. Atk.",
+        "file": "skill0141.png"
+      },
+      "2": {
+        "name": "Extremely Weak P. Atk.",
+        "file": "skill0141.png"
+      },
+      "3": {
+        "name": "Extremely Weak P. Atk.",
+        "file": "skill0141.png"
+      },
+      "4": {
+        "name": "Extremely Weak P. Atk.",
+        "file": "skill0141.png"
+      },
+      "5": {
+        "name": "Very Weak P. Atk.",
+        "file": "skill0141.png"
+      },
+      "6": {
+        "name": "Very Weak P. Atk.",
+        "file": "skill0141.png"
+      },
+      "7": {
+        "name": "Weak P. Atk.",
+        "file": "skill0141.png"
+      },
+      "8": {
+        "name": "Weak P. Atk.",
+        "file": "skill0141.png"
+      },
+      "9": {
+        "name": "Slightly Weak P. Atk.",
+        "file": "skill0141.png"
+      },
+      "10": {
+        "name": "Slightly Weak P. Atk.",
+        "file": "skill0141.png"
+      },
+      "11": {
+        "name": "Average P. Atk.",
+        "file": null
+      },
+      "12": {
+        "name": "Slightly Strong P. Atk.",
+        "file": "skill0141.png"
+      },
+      "13": {
+        "name": "Slightly Strong P. Atk.",
+        "file": "skill0141.png"
+      },
+      "14": {
+        "name": "Strong P. Atk.",
+        "file": "skill0141.png"
+      },
+      "15": {
+        "name": "Strong P. Atk.",
+        "file": "skill0141.png"
+      },
+      "16": {
+        "name": "Very Strong P. Atk.",
+        "file": "skill0141.png"
+      },
+      "17": {
+        "name": "Very Strong P. Atk.",
+        "file": "skill0141.png"
+      },
+      "18": {
+        "name": "Extremely Strong P. Atk.",
+        "file": "skill0141.png"
+      },
+      "19": {
+        "name": "Extremely Strong P. Atk.",
+        "file": "skill0141.png"
+      },
+      "20": {
+        "name": "Extremely Strong P. Atk.",
+        "file": "skill0141.png"
+      },
+      "21": {
+        "name": "Extremely Strong P. Atk.",
+        "file": "skill0141.png"
+      },
+      "22": {
+        "name": "Ultra Strong P. Atk.",
+        "file": "skill4410_max.png"
+      }
+    }
+  },
+  "4411": {
+    "url": "https://lineage2wiki.org/interlude/skill/4411/slightly-strong-m-atk/",
+    "levels": {
+      "1": {
+        "name": "Extremely Weak M. Atk.",
+        "file": "skill4411_normal.png"
+      },
+      "2": {
+        "name": "Extremely Weak M. Atk.",
+        "file": "skill4411_normal.png"
+      },
+      "3": {
+        "name": "Extremely Weak M. Atk.",
+        "file": "skill4411_normal.png"
+      },
+      "4": {
+        "name": "Extremely Weak M. Atk.",
+        "file": "skill4411_normal.png"
+      },
+      "5": {
+        "name": "Very Weak M. Atk.",
+        "file": "skill4411_normal.png"
+      },
+      "6": {
+        "name": "Very Weak M. Atk.",
+        "file": "skill4411_normal.png"
+      },
+      "7": {
+        "name": "Weak M. Atk.",
+        "file": "skill4411_normal.png"
+      },
+      "8": {
+        "name": "Weak M. Atk.",
+        "file": "skill4411_normal.png"
+      },
+      "9": {
+        "name": "Slightly Weak M. Atk.",
+        "file": "skill4411_normal.png"
+      },
+      "10": {
+        "name": "Slightly Weak M. Atk.",
+        "file": "skill4411_normal.png"
+      },
+      "11": {
+        "name": "Average M. Atk.",
+        "file": null
+      },
+      "12": {
+        "name": "Slightly Strong M. Atk.",
+        "file": "skill4411_normal.png"
+      },
+      "13": {
+        "name": "Slightly Strong M. Atk.",
+        "file": "skill4411_normal.png"
+      },
+      "14": {
+        "name": "Strong M. Atk.",
+        "file": "skill4411_normal.png"
+      },
+      "15": {
+        "name": "Strong M. Atk.",
+        "file": "skill4411_normal.png"
+      },
+      "16": {
+        "name": "Very Strong M. Atk.",
+        "file": "skill4411_normal.png"
+      },
+      "17": {
+        "name": "Very Strong M. Atk.",
+        "file": "skill4411_normal.png"
+      },
+      "18": {
+        "name": "Extremely Strong M. Atk.",
+        "file": "skill4411_normal.png"
+      },
+      "19": {
+        "name": "Extremely Strong M. Atk.",
+        "file": "skill4411_normal.png"
+      },
+      "20": {
+        "name": "Extremely Strong M. Atk.",
+        "file": "skill4411_normal.png"
+      },
+      "21": {
+        "name": "Extremely Strong M. Atk.",
+        "file": "skill4411_normal.png"
+      },
+      "22": {
+        "name": "Ultra Strong M. Atk.",
+        "file": "skill4411_max.png"
+      }
+    }
+  },
+  "4412": {
+    "url": "https://lineage2wiki.org/interlude/skill/4412/slightly-weak-p-def/",
+    "levels": {
+      "1": {
+        "name": "Extremely Weak P. Def.",
+        "file": "skill0142.png"
+      },
+      "2": {
+        "name": "Extremely Weak P. Def.",
+        "file": "skill0142.png"
+      },
+      "3": {
+        "name": "Extremely Weak P. Def.",
+        "file": "skill0142.png"
+      },
+      "4": {
+        "name": "Extremely Weak P. Def.",
+        "file": "skill0142.png"
+      },
+      "5": {
+        "name": "Very Weak P. Def.",
+        "file": "skill0142.png"
+      },
+      "6": {
+        "name": "Very Weak P. Def.",
+        "file": "skill0142.png"
+      },
+      "7": {
+        "name": "Weak P. Def.",
+        "file": "skill0142.png"
+      },
+      "8": {
+        "name": "Weak P. Def.",
+        "file": "skill0142.png"
+      },
+      "9": {
+        "name": "Slightly Weak P. Def.",
+        "file": "skill0142.png"
+      },
+      "10": {
+        "name": "Slightly Weak P. Def.",
+        "file": "skill0142.png"
+      },
+      "11": {
+        "name": "Average P. Def.",
+        "file": null
+      },
+      "12": {
+        "name": "Slightly Strong P. Def.",
+        "file": "skill0142.png"
+      },
+      "13": {
+        "name": "Slightly Strong P. Def.",
+        "file": "skill0142.png"
+      },
+      "14": {
+        "name": "Strong P. Def.",
+        "file": "skill0142.png"
+      },
+      "15": {
+        "name": "Strong P. Def.",
+        "file": "skill0142.png"
+      },
+      "16": {
+        "name": "Very Strong P. Def.",
+        "file": "skill0142.png"
+      },
+      "17": {
+        "name": "Very Strong P. Def.",
+        "file": "skill0142.png"
+      },
+      "18": {
+        "name": "Extremely Strong P. Def.",
+        "file": "skill0142.png"
+      },
+      "19": {
+        "name": "Extremely Strong P. Def.",
+        "file": "skill0142.png"
+      },
+      "20": {
+        "name": "Extremely Strong P. Def.",
+        "file": "skill0142.png"
+      },
+      "21": {
+        "name": "Extremely Strong P. Def.",
+        "file": "skill0142.png"
+      },
+      "22": {
+        "name": "Ultra Strong P. Def.",
+        "file": null
+      }
+    }
+  },
+  "4413": {
+    "url": "https://lineage2wiki.org/interlude/skill/4413/slightly-weak-m-def/",
+    "levels": {
+      "1": {
+        "name": "Extremely Weak M. Def.",
+        "file": "skill4413_normal.png"
+      },
+      "2": {
+        "name": "Extremely Weak M. Def.",
+        "file": "skill4413_normal.png"
+      },
+      "3": {
+        "name": "Extremely Weak M. Def.",
+        "file": "skill4413_normal.png"
+      },
+      "4": {
+        "name": "Extremely Weak M. Def.",
+        "file": "skill4413_normal.png"
+      },
+      "5": {
+        "name": "Very Weak M. Def.",
+        "file": "skill4413_normal.png"
+      },
+      "6": {
+        "name": "Very Weak M. Def.",
+        "file": "skill4413_normal.png"
+      },
+      "7": {
+        "name": "Weak M. Def.",
+        "file": "skill4413_normal.png"
+      },
+      "8": {
+        "name": "Weak M. Def.",
+        "file": "skill4413_normal.png"
+      },
+      "9": {
+        "name": "Slightly Weak M. Def.",
+        "file": "skill4413_normal.png"
+      },
+      "10": {
+        "name": "Slightly Weak M. Def.",
+        "file": "skill4413_normal.png"
+      },
+      "11": {
+        "name": "Average M. Def.",
+        "file": null
+      },
+      "12": {
+        "name": "Slightly Strong M. Def.",
+        "file": "skill4413_normal.png"
+      },
+      "13": {
+        "name": "Slightly Strong M. Def.",
+        "file": "skill4413_normal.png"
+      },
+      "14": {
+        "name": "Strong M. Def.",
+        "file": "skill4413_normal.png"
+      },
+      "15": {
+        "name": "Strong M. Def.",
+        "file": "skill4413_normal.png"
+      },
+      "16": {
+        "name": "Very Strong M. Def.",
+        "file": "skill4413_normal.png"
+      },
+      "17": {
+        "name": "Very Strong M. Def.",
+        "file": "skill4413_normal.png"
+      },
+      "18": {
+        "name": "Extremely Strong M. Def.",
+        "file": "skill4413_normal.png"
+      },
+      "19": {
+        "name": "Extremely Strong M. Def.",
+        "file": "skill4413_normal.png"
+      },
+      "20": {
+        "name": "Extremely Strong M. Def.",
+        "file": "skill4413_normal.png"
+      },
+      "21": {
+        "name": "Extremely Strong M. Def.",
+        "file": "skill4413_normal.png"
+      },
+      "22": {
+        "name": "Ultra Strong M. Def.",
+        "file": "skill4413_max.png"
+      }
+    }
+  },
+  "4414": {
+    "url": "https://lineage2wiki.org/interlude/skill/4414/light-armor/",
+    "levels": {
+      "1": {
+        "name": "Heavy Armor Type",
+        "file": "skill4312.png"
+      },
+      "2": {
+        "name": "Standard Type",
+        "file": null
+      },
+      "3": {
+        "name": "Light Armor Type",
+        "file": "skill4313.png"
+      }
+    }
+  },
+  "4415": {
+    "url": "https://lineage2wiki.org/interlude/skill/4415/one-handed-sword/",
+    "levels": {
+      "1": {
+        "name": "Bare Hands",
+        "file": null
+      },
+      "2": {
+        "name": "Bare Hands",
+        "file": null
+      },
+      "3": {
+        "name": "One-handed Sword",
+        "file": null
+      },
+      "4": {
+        "name": "One-handed Sword",
+        "file": null
+      },
+      "5": {
+        "name": "Blunt Weapons",
+        "file": null
+      },
+      "6": {
+        "name": "Blunt Weapons",
+        "file": null
+      },
+      "7": {
+        "name": "Daggers",
+        "file": null
+      },
+      "8": {
+        "name": "Daggers",
+        "file": null
+      },
+      "9": {
+        "name": "Bows",
+        "file": null
+      },
+      "10": {
+        "name": "Bows",
+        "file": null
+      },
+      "11": {
+        "name": "Spears",
+        "file": null
+      },
+      "12": {
+        "name": "Spears",
+        "file": null
+      },
+      "13": {
+        "name": "Two-handed Sword",
+        "file": null
+      },
+      "14": {
+        "name": "Two-handed Sword",
+        "file": null
+      },
+      "15": {
+        "name": "Two-handed Blunt Weapons",
+        "file": null
+      },
+      "16": {
+        "name": "Two-handed Blunt Weapons",
+        "file": null
+      },
+      "17": {
+        "name": "Hand-to-hand weapons",
+        "file": null
+      },
+      "18": {
+        "name": "Hand-to-hand weapons",
+        "file": null
+      },
+      "19": {
+        "name": "Dual-Sword Weapons",
+        "file": null
+      },
+      "20": {
+        "name": "Dual-Sword Weapons",
+        "file": null
+      }
+    }
+  },
+  "4416": {
+    "url": "https://lineage2wiki.org/interlude/skill/4416/undead/",
+    "levels": {
+      "1": {
+        "name": "Undead",
+        "file": "skill4290.png"
+      },
+      "2": {
+        "name": "Magic Creatures",
+        "file": "skill4291.png"
+      },
+      "3": {
+        "name": "Beasts",
+        "file": "skill4292.png"
+      },
+      "4": {
+        "name": "Animals",
+        "file": "skill4293.png"
+      },
+      "5": {
+        "name": "Plants",
+        "file": "skill4294.png"
+      },
+      "6": {
+        "name": "Humanoids",
+        "file": "skill4295.png"
+      },
+      "7": {
+        "name": "Spirits",
+        "file": "skill4296.png"
+      },
+      "8": {
+        "name": "Angels",
+        "file": "skill4297.png"
+      },
+      "9": {
+        "name": "Demons",
+        "file": "skill4298.png"
+      },
+      "10": {
+        "name": "Dragons",
+        "file": "skill4299.png"
+      },
+      "11": {
+        "name": "Giants",
+        "file": "skill4300.png"
+      },
+      "12": {
+        "name": "Bugs",
+        "file": "skill4301.png"
+      },
+      "13": {
+        "name": "Fairies",
+        "file": "skill4302.png"
+      },
+      "14": {
+        "name": "Humans",
+        "file": "skill4416_human.png"
+      },
+      "15": {
+        "name": "Elves",
+        "file": "skill4416_elf.png"
+      },
+      "16": {
+        "name": "Dark Elves",
+        "file": "skill4416_darkelf.png"
+      },
+      "17": {
+        "name": "Orcs",
+        "file": "skill4416_orc.png"
+      },
+      "18": {
+        "name": "Dwarves",
+        "file": "skill4416_dwarf.png"
+      },
+      "19": {
+        "name": "Others",
+        "file": "skill4416_etc.png"
+      },
+      "20": {
+        "name": "Non-living Beings",
+        "file": "skill4416_none.png"
+      },
+      "21": {
+        "name": "Siege Weapons",
+        "file": "skill4416_siegeweapon.png"
+      },
+      "22": {
+        "name": "Defending Army",
+        "file": "skill4416_castleguard.png"
+      },
+      "23": {
+        "name": "Mercenaries",
+        "file": "skill4416_mercenary.png"
+      },
+      "24": {
+        "name": "Unknown Creature",
+        "file": "skill4416_etc.png"
+      }
+    }
+  },
+  "4494": {
+    "url": "https://lineage2wiki.org/interlude/skill/4494/raid-boss/",
+    "levels": {
+      "1": {
+        "name": "Raid Boss",
+        "file": "skillraid.png"
+      }
+    }
+  }
+}

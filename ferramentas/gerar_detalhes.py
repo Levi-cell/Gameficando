@@ -1,4 +1,5 @@
 """Gera atributos de combate, comércio e receitas a partir das tabelas de cada crônica."""
+from collections import defaultdict
 import json
 import re
 from pathlib import Path
@@ -28,6 +29,22 @@ def atributos(registros, campos):
     return {"campos": list(campos.values()), "valores": combinacoes, "porId": por_id}
 
 
+def niveis_de_habilidade(linhas):
+    """Indexa, por NPC, os pares de habilidade e nível da própria edição."""
+    habilidades = defaultdict(set)
+    for npc, habilidade, nivel in linhas:
+        if nivel is not None:
+            habilidades[int(npc)].add((int(habilidade), int(nivel)))
+    grupos, indices, por_id = [], {}, {}
+    for npc, pares in sorted(habilidades.items()):
+        grupo = tuple(sorted(pares))
+        if grupo not in indices:
+            indices[grupo] = len(grupos)
+            grupos.append(grupo)
+        por_id[npc] = indices[grupo]
+    return {"porId": por_id, "grupos": grupos}
+
+
 def comercio_c4():
     with ZipFile(COMERCIO_C4) as pacote:
         lojas_sql = pacote.read("merchant_shopids.sql").decode("latin1")
@@ -45,6 +62,7 @@ def c4():
             campos = {d["name"]: d["val"] for t, d in r["children"] if t == "set" and "name" in d and "val" in d}
             itens.append({"id": r["id"], **campos})
         npcs = ler(pacote, "npc")
+        habilidades = niveis_de_habilidade(ler(pacote, "habilidades-por-npc")["linhas"])
         receitas = []
         for r in ler(pacote, "receitas"):
             dados = dict(r["children"])
@@ -63,12 +81,15 @@ def c4():
                                     "attackrange": "Alcance de ataque", "atkspd": "Velocidade de ataque",
                                     "walkspd": "Velocidade de caminhada", "runspd": "Velocidade de corrida"}),
         },
-        "comercio": comercio_c4(), "receitas": receitas,
+        "habilidades": habilidades, "comercio": comercio_c4(), "receitas": receitas,
     }
 
 
 def interlude():
     with ZipFile(C6) as pacote:
+        npcs = ler(pacote, "npcs")
+        habilidades = niveis_de_habilidade((npc["id"], skill["id"], skill.get("level"))
+                                           for npc in npcs for skill in npc.get("skills", []))
         comercio = sorted({(r["npcId"], p["itemId"], p.get("price") or 0)
                            for r in ler(pacote, "buylists") for p in r["products"]})
         receitas = [[r["recipeItemId"], r["productItemId"], r["productCount"], r["level"], r["successRate"],
@@ -78,11 +99,11 @@ def interlude():
             "atributos": {
                 "item": atributos(ler(pacote, "items"), {"rCrit": "Crítico", "pAtkSpd": "Velocidade de ataque",
                                      "sDef": "Defesa com escudo", "crystalCount": "Cristais"}),
-                "npc": atributos(ler(pacote, "npcs"), {**{k: k.upper() for k in ("str", "int", "dex", "wit", "con", "men")},
+                "npc": atributos(npcs, {**{k: k.upper() for k in ("str", "int", "dex", "wit", "con", "men")},
                                      "hpRegen": "Regeneração de HP", "mpRegen": "Regeneração de MP",
                                      "crit": "Crítico", "atkSpd": "Velocidade de ataque"}),
             },
-            "comercio": comercio, "receitas": receitas,
+            "habilidades": habilidades, "comercio": comercio, "receitas": receitas,
         }
 
 

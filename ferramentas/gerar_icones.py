@@ -11,6 +11,8 @@ from zipfile import ZipFile
 
 from PIL import Image
 
+from gerar_emblemas import adicionar_emblemas
+
 
 ROOT = Path(__file__).resolve().parents[1]
 TILE = 32
@@ -117,9 +119,13 @@ def render(source):
     element.classList.add("icone-do-jogo");
     return true;
   }
-  window.AdenIcons = Object.freeze({apply});
+  function has(version, kind, id) {
+    return Object.hasOwn(records[version]?.[kind] || {}, id);
+  }
+  window.AdenIcons = Object.freeze({apply, has});
 })();
 """)
+    adicionar_emblemas(source)
     print(len(used), "texturas em", math.ceil(len(used) / PER_SHEET), "atlas")
 
 
