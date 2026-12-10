@@ -1,0 +1,3110 @@
+{
+  "edicoes": [
+    {
+      "id": "c4",
+      "name": "C4 · Scions of Destiny",
+      "file": "c4.js",
+      "counts": {
+        "item": 7849,
+        "skill": 1959,
+        "npc": 6583,
+        "class": 89,
+        "quest": 294
+      },
+      "loot": 26204
+    },
+    {
+      "id": "interlude",
+      "name": "C6 · Interlude",
+      "file": "interlude.js",
+      "counts": {
+        "item": 9206,
+        "npc": 6472,
+        "skill": 2651,
+        "class": 89,
+        "quest": 342
+      },
+      "loot": 29531
+    },
+    {
+      "id": "classic",
+      "name": "Classic · Talking Island",
+      "file": "classic.js",
+      "counts": {
+        "item": 7080,
+        "npc": 1797,
+        "quest": 176,
+        "skill": 6652,
+        "class": 89
+      },
+      "loot": 17358
+    },
+    {
+      "id": "classic-dion",
+      "name": "Classic · Dion",
+      "file": "classic-dion.js",
+      "counts": {
+        "item": 7186,
+        "npc": 1821,
+        "quest": 175,
+        "skill": 6571,
+        "class": 89
+      },
+      "loot": 16560
+    }
+  ],
+  "classic_indices": {
+    "por_servidor": {
+      "talking-island": {
+        "items": {
+          "paginas_lidas": 332,
+          "registros": 7075
+        },
+        "npcs": {
+          "paginas_lidas": 80,
+          "registros": 1797
+        },
+        "skills": {
+          "paginas_lidas": 95,
+          "registros": 6652
+        },
+        "quests": {
+          "paginas_lidas": 30,
+          "registros": 176
+        }
+      },
+      "dion": {
+        "items": {
+          "paginas_lidas": 337,
+          "registros": 7183
+        },
+        "npcs": {
+          "paginas_lidas": 79,
+          "registros": 1821
+        },
+        "skills": {
+          "paginas_lidas": 95,
+          "registros": 6571
+        },
+        "quests": {
+          "paginas_lidas": 30,
+          "registros": 175
+        }
+      }
+    },
+    "paginas_descobertas": 1078,
+    "paginas_lidas": 1078,
+    "erros": [],
+    "indices": [
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Weapons / Swords",
+        "url": "https://l2db.club/?show=items&subtype=sword&type=weapon&select_server=0",
+        "paginas_indicadas": 5,
+        "paginas_lidas": 5
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Weapons / Swords",
+        "url": "https://l2db.club/?show=items&subtype=sword&type=weapon&select_server=1",
+        "paginas_indicadas": 5,
+        "paginas_lidas": 5
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans",
+        "url": "https://l2db.club/?race=0&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans",
+        "url": "https://l2db.club/?race=0&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "quests",
+        "grupo": "By level / Level 01-20",
+        "url": "https://l2db.club/?level1=1&level2=20&show=quests&type=level&select_server=0",
+        "paginas_indicadas": 4,
+        "paginas_lidas": 4
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Weapons / Blunts",
+        "url": "https://l2db.club/?show=items&subtype=blunt&type=weapon&select_server=0",
+        "paginas_indicadas": 6,
+        "paginas_lidas": 6
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "npcs",
+        "grupo": "By level / Level 01-10",
+        "url": "https://l2db.club/?level1=1&level2=10&show=npcs&type=level&select_server=0",
+        "paginas_indicadas": 4,
+        "paginas_lidas": 4
+      },
+      {
+        "servidor": "dion",
+        "secao": "quests",
+        "grupo": "By level / Level 01-20",
+        "url": "https://l2db.club/?level1=1&level2=20&show=quests&type=level&select_server=1",
+        "paginas_indicadas": 4,
+        "paginas_lidas": 4
+      },
+      {
+        "servidor": "dion",
+        "secao": "npcs",
+        "grupo": "By level / Level 11-20",
+        "url": "https://l2db.club/?level1=11&level2=20&show=npcs&type=level&select_server=1",
+        "paginas_indicadas": 9,
+        "paginas_lidas": 9
+      },
+      {
+        "servidor": "dion",
+        "secao": "npcs",
+        "grupo": "By level / Level 01-10",
+        "url": "https://l2db.club/?level1=1&level2=10&show=npcs&type=level&select_server=1",
+        "paginas_indicadas": 4,
+        "paginas_lidas": 4
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Elfs",
+        "url": "https://l2db.club/?race=1&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Weapons / Blunts",
+        "url": "https://l2db.club/?show=items&subtype=blunt&type=weapon&select_server=1",
+        "paginas_indicadas": 6,
+        "paginas_lidas": 6
+      },
+      {
+        "servidor": "dion",
+        "secao": "quests",
+        "grupo": "By level / Level 21-40",
+        "url": "https://l2db.club/?level1=21&level2=40&show=quests&type=level&select_server=1",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "quests",
+        "grupo": "By level / Level 21-40",
+        "url": "https://l2db.club/?level1=21&level2=40&show=quests&type=level&select_server=0",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Weapons / Daggers",
+        "url": "https://l2db.club/?show=items&subtype=dagger&type=weapon&select_server=1",
+        "paginas_indicadas": 3,
+        "paginas_lidas": 3
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "npcs",
+        "grupo": "By level / Level 21-30",
+        "url": "https://l2db.club/?level1=21&level2=30&show=npcs&type=level&select_server=0",
+        "paginas_indicadas": 7,
+        "paginas_lidas": 7
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Elfs",
+        "url": "https://l2db.club/?race=1&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Weapons / Daggers",
+        "url": "https://l2db.club/?show=items&subtype=dagger&type=weapon&select_server=0",
+        "paginas_indicadas": 3,
+        "paginas_lidas": 3
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "npcs",
+        "grupo": "By level / Level 11-20",
+        "url": "https://l2db.club/?level1=11&level2=20&show=npcs&type=level&select_server=0",
+        "paginas_indicadas": 9,
+        "paginas_lidas": 9
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "quests",
+        "grupo": "By level / Level 41-75",
+        "url": "https://l2db.club/?level1=41&level2=75&show=quests&type=level&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Dark Elfs",
+        "url": "https://l2db.club/?race=2&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Weapons / Poleaxes",
+        "url": "https://l2db.club/?show=items&subtype=pole&type=weapon&select_server=0",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Weapons / Poleaxes",
+        "url": "https://l2db.club/?show=items&subtype=pole&type=weapon&select_server=1",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Dark Elfs",
+        "url": "https://l2db.club/?race=2&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "npcs",
+        "grupo": "By level / Level 31-40",
+        "url": "https://l2db.club/?level1=31&level2=40&show=npcs&type=level&select_server=0",
+        "paginas_indicadas": 7,
+        "paginas_lidas": 7
+      },
+      {
+        "servidor": "dion",
+        "secao": "npcs",
+        "grupo": "By level / Level 31-40",
+        "url": "https://l2db.club/?level1=31&level2=40&show=npcs&type=level&select_server=1",
+        "paginas_indicadas": 7,
+        "paginas_lidas": 7
+      },
+      {
+        "servidor": "dion",
+        "secao": "quests",
+        "grupo": "By level / Level 41-75",
+        "url": "https://l2db.club/?level1=41&level2=75&show=quests&type=level&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "npcs",
+        "grupo": "By level / Level 21-30",
+        "url": "https://l2db.club/?level1=21&level2=30&show=npcs&type=level&select_server=1",
+        "paginas_indicadas": 7,
+        "paginas_lidas": 7
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Orcs",
+        "url": "https://l2db.club/?race=3&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Orcs",
+        "url": "https://l2db.club/?race=3&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Weapons / Fists",
+        "url": "https://l2db.club/?show=items&subtype=dualfist&type=weapon&select_server=1",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "npcs",
+        "grupo": "By level / Level 41-50",
+        "url": "https://l2db.club/?level1=41&level2=50&show=npcs&type=level&select_server=0",
+        "paginas_indicadas": 6,
+        "paginas_lidas": 6
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Weapons / Fists",
+        "url": "https://l2db.club/?show=items&subtype=dualfist&type=weapon&select_server=0",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "dion",
+        "secao": "npcs",
+        "grupo": "By level / Level 41-50",
+        "url": "https://l2db.club/?level1=41&level2=50&show=npcs&type=level&select_server=1",
+        "paginas_indicadas": 6,
+        "paginas_lidas": 6
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Dwarves",
+        "url": "https://l2db.club/?race=4&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "quests",
+        "grupo": "By level / Level 76-85",
+        "url": "https://l2db.club/?level1=76&level2=85&show=quests&type=level&select_server=1",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "dion",
+        "secao": "quests",
+        "grupo": "By type / Repeatable",
+        "url": "https://l2db.club/?show=quests&type=type&value=1&select_server=1",
+        "paginas_indicadas": 3,
+        "paginas_lidas": 3
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "quests",
+        "grupo": "By type / Repeatable",
+        "url": "https://l2db.club/?show=quests&type=type&value=1&select_server=0",
+        "paginas_indicadas": 3,
+        "paginas_lidas": 3
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "quests",
+        "grupo": "By level / Level 76-85",
+        "url": "https://l2db.club/?level1=76&level2=85&show=quests&type=level&select_server=0",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Weapons / Dual Swords",
+        "url": "https://l2db.club/?show=items&subtype=dual&type=weapon&select_server=1",
+        "paginas_indicadas": 6,
+        "paginas_lidas": 6
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "npcs",
+        "grupo": "By level / Level 51-60",
+        "url": "https://l2db.club/?level1=51&level2=60&show=npcs&type=level&select_server=0",
+        "paginas_indicadas": 6,
+        "paginas_lidas": 6
+      },
+      {
+        "servidor": "dion",
+        "secao": "npcs",
+        "grupo": "By level / Level 51-60",
+        "url": "https://l2db.club/?level1=51&level2=60&show=npcs&type=level&select_server=1",
+        "paginas_indicadas": 6,
+        "paginas_lidas": 6
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Dwarves",
+        "url": "https://l2db.club/?race=4&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Weapons / Dual Swords",
+        "url": "https://l2db.club/?show=items&subtype=dual&type=weapon&select_server=0",
+        "paginas_indicadas": 6,
+        "paginas_lidas": 6
+      },
+      {
+        "servidor": "dion",
+        "secao": "quests",
+        "grupo": "By type / One time",
+        "url": "https://l2db.club/?show=quests&type=type&value=2&select_server=1",
+        "paginas_indicadas": 5,
+        "paginas_lidas": 5
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Clan Skills",
+        "url": "https://l2db.club/?show=skills&type=clan&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "quests",
+        "grupo": "By type / One time",
+        "url": "https://l2db.club/?show=quests&type=type&value=2&select_server=0",
+        "paginas_indicadas": 5,
+        "paginas_lidas": 5
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Clan Skills",
+        "url": "https://l2db.club/?show=skills&type=clan&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "npcs",
+        "grupo": "By level / Level 61-70",
+        "url": "https://l2db.club/?level1=61&level2=70&show=npcs&type=level&select_server=1",
+        "paginas_indicadas": 7,
+        "paginas_lidas": 7
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Weapons / Bows",
+        "url": "https://l2db.club/?show=items&subtype=bow&type=weapon&select_server=0",
+        "paginas_indicadas": 3,
+        "paginas_lidas": 3
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "quests",
+        "grupo": "By type / Daily",
+        "url": "https://l2db.club/?show=quests&type=type&value=3&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "quests",
+        "grupo": "By type / Daily",
+        "url": "https://l2db.club/?show=quests&type=type&value=3&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Weapons / Others",
+        "url": "https://l2db.club/?show=items&subtype=etc&type=weapon&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Weapons / Bows",
+        "url": "https://l2db.club/?show=items&subtype=bow&type=weapon&select_server=1",
+        "paginas_indicadas": 3,
+        "paginas_lidas": 3
+      },
+      {
+        "servidor": "dion",
+        "secao": "npcs",
+        "grupo": "By level / Level 71-80",
+        "url": "https://l2db.club/?level1=71&level2=80&show=npcs&type=level&select_server=1",
+        "paginas_indicadas": 19,
+        "paginas_lidas": 19
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "npcs",
+        "grupo": "By level / Level 71-80",
+        "url": "https://l2db.club/?level1=71&level2=80&show=npcs&type=level&select_server=0",
+        "paginas_indicadas": 19,
+        "paginas_lidas": 19
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "npcs",
+        "grupo": "By level / Level 61-70",
+        "url": "https://l2db.club/?level1=61&level2=70&show=npcs&type=level&select_server=0",
+        "paginas_indicadas": 7,
+        "paginas_lidas": 7
+      },
+      {
+        "servidor": "dion",
+        "secao": "quests",
+        "grupo": "By type / Party",
+        "url": "https://l2db.club/?show=quests&type=type&value=4&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Weapons / Fishing Rods",
+        "url": "https://l2db.club/?show=items&subtype=fishingrod&type=weapon&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "npcs",
+        "grupo": "By level / Level 81-90",
+        "url": "https://l2db.club/?level1=81&level2=90&show=npcs&type=level&select_server=0",
+        "paginas_indicadas": 6,
+        "paginas_lidas": 6
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Weapons / Fishing Rods",
+        "url": "https://l2db.club/?show=items&subtype=fishingrod&type=weapon&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "quests",
+        "grupo": "By type / Solo",
+        "url": "https://l2db.club/?show=quests&type=type&value=5&select_server=0",
+        "paginas_indicadas": 7,
+        "paginas_lidas": 7
+      },
+      {
+        "servidor": "dion",
+        "secao": "quests",
+        "grupo": "By type / Solo",
+        "url": "https://l2db.club/?show=quests&type=type&value=5&select_server=1",
+        "paginas_indicadas": 7,
+        "paginas_lidas": 7
+      },
+      {
+        "servidor": "dion",
+        "secao": "npcs",
+        "grupo": "By level / Level 81-90",
+        "url": "https://l2db.club/?level1=81&level2=90&show=npcs&type=level&select_server=1",
+        "paginas_indicadas": 5,
+        "paginas_lidas": 5
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Weapons / Hero Weapons",
+        "url": "https://l2db.club/?show=items&subtype=hero&type=weapon&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "npcs",
+        "grupo": "Raid Bosses",
+        "url": "https://l2db.club/?show=npcs&type=boss&select_server=0",
+        "paginas_indicadas": 7,
+        "paginas_lidas": 7
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Weapons / Hero Weapons",
+        "url": "https://l2db.club/?show=items&subtype=hero&type=weapon&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "npcs",
+        "grupo": "Raid Bosses",
+        "url": "https://l2db.club/?show=npcs&type=boss&select_server=1",
+        "paginas_indicadas": 7,
+        "paginas_lidas": 7
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "quests",
+        "grupo": "1st class change",
+        "url": "https://l2db.club/?group=class1&show=quests&type=group&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "quests",
+        "grupo": "1st class change",
+        "url": "https://l2db.club/?group=class1&show=quests&type=group&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Armor / Upper Body (heavy)",
+        "url": "https://l2db.club/?class=heavy&show=items&subtype=chest&type=armor&select_server=0",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Weapons / Others",
+        "url": "https://l2db.club/?show=items&subtype=etc&type=weapon&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "quests",
+        "grupo": "By type / Party",
+        "url": "https://l2db.club/?show=quests&type=type&value=4&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Armor / Upper Body (heavy)",
+        "url": "https://l2db.club/?class=heavy&show=items&subtype=chest&type=armor&select_server=1",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "npcs",
+        "grupo": "Epic Bosses",
+        "url": "https://l2db.club/?show=npcs&type=epic&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "quests",
+        "grupo": "2nd class change",
+        "url": "https://l2db.club/?group=class2&show=quests&type=group&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "quests",
+        "grupo": "2nd class change",
+        "url": "https://l2db.club/?group=class2&show=quests&type=group&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Armor / Upper Body (light)",
+        "url": "https://l2db.club/?class=light&show=items&subtype=chest&type=armor&select_server=0",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Armor / Upper Body (light)",
+        "url": "https://l2db.club/?class=light&show=items&subtype=chest&type=armor&select_server=1",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "dion",
+        "secao": "npcs",
+        "grupo": "Epic Bosses",
+        "url": "https://l2db.club/?show=npcs&type=epic&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "quests",
+        "grupo": "3rd class change",
+        "url": "https://l2db.club/?group=class3&show=quests&type=group&select_server=1",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "quests",
+        "grupo": "3rd class change",
+        "url": "https://l2db.club/?group=class3&show=quests&type=group&select_server=0",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Armor / Upper Body (robe)",
+        "url": "https://l2db.club/?class=magic&show=items&subtype=chest&type=armor&select_server=0",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Armor / Upper Body (robe)",
+        "url": "https://l2db.club/?class=magic&show=items&subtype=chest&type=armor&select_server=1",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Armor / Lower Body (heavy)",
+        "url": "https://l2db.club/?class=heavy&show=items&subtype=legs&type=armor&select_server=0",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "npcs",
+        "grupo": "Bosses Spawns",
+        "url": "https://l2db.club/?show=bosses&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Armor / Lower Body (heavy)",
+        "url": "https://l2db.club/?class=heavy&show=items&subtype=legs&type=armor&select_server=1",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Armor / Lower Body (light)",
+        "url": "https://l2db.club/?class=light&show=items&subtype=legs&type=armor&select_server=0",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Armor / Lower Body (robe)",
+        "url": "https://l2db.club/?class=magic&show=items&subtype=legs&type=armor&select_server=0",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Armor / Lower Body (light)",
+        "url": "https://l2db.club/?class=light&show=items&subtype=legs&type=armor&select_server=1",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "dion",
+        "secao": "npcs",
+        "grupo": "Bosses Spawns",
+        "url": "https://l2db.club/?show=bosses&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Armor / Lower Body (robe)",
+        "url": "https://l2db.club/?class=magic&show=items&subtype=legs&type=armor&select_server=1",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Armor / Full Armor (light)",
+        "url": "https://l2db.club/?class=light&show=items&subtype=onepiece&type=armor&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Armor / Full Armor (light)",
+        "url": "https://l2db.club/?class=light&show=items&subtype=onepiece&type=armor&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Armor / Full Armor (heavy)",
+        "url": "https://l2db.club/?class=heavy&show=items&subtype=onepiece&type=armor&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Armor / Full Armor (robe)",
+        "url": "https://l2db.club/?class=magic&show=items&subtype=onepiece&type=armor&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Armor / Full Armor (heavy)",
+        "url": "https://l2db.club/?class=heavy&show=items&subtype=onepiece&type=armor&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Armor / Full Armor (robe)",
+        "url": "https://l2db.club/?class=magic&show=items&subtype=onepiece&type=armor&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Armor / Gloves",
+        "url": "https://l2db.club/?show=items&subtype=gloves&type=armor&select_server=0",
+        "paginas_indicadas": 6,
+        "paginas_lidas": 6
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Armor / Helmets",
+        "url": "https://l2db.club/?show=items&subtype=head&type=armor&select_server=1",
+        "paginas_indicadas": 4,
+        "paginas_lidas": 4
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Armor / Shoes",
+        "url": "https://l2db.club/?show=items&subtype=feet&type=armor&select_server=0",
+        "paginas_indicadas": 6,
+        "paginas_lidas": 6
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Armor / Gloves",
+        "url": "https://l2db.club/?show=items&subtype=gloves&type=armor&select_server=1",
+        "paginas_indicadas": 6,
+        "paginas_lidas": 6
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Armor / Shoes",
+        "url": "https://l2db.club/?show=items&subtype=feet&type=armor&select_server=1",
+        "paginas_indicadas": 6,
+        "paginas_lidas": 6
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Armor / Shields",
+        "url": "https://l2db.club/?show=items&subtype=shield&type=armor&select_server=0",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Armor / Helmets",
+        "url": "https://l2db.club/?show=items&subtype=head&type=armor&select_server=0",
+        "paginas_indicadas": 4,
+        "paginas_lidas": 4
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Armor / Shields",
+        "url": "https://l2db.club/?show=items&subtype=shield&type=armor&select_server=1",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Armor / Cloaks",
+        "url": "https://l2db.club/?show=items&subtype=back&type=armor&select_server=0",
+        "paginas_indicadas": 3,
+        "paginas_lidas": 3
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Armor / Cloaks",
+        "url": "https://l2db.club/?show=items&subtype=back&type=armor&select_server=1",
+        "paginas_indicadas": 3,
+        "paginas_lidas": 3
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Jewelry and Accessories / Necklaces",
+        "url": "https://l2db.club/?show=items&subtype=neck&type=jewelry&select_server=0",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Jewelry and Accessories / Necklaces",
+        "url": "https://l2db.club/?show=items&subtype=neck&type=jewelry&select_server=1",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Jewelry and Accessories / Earrings",
+        "url": "https://l2db.club/?show=items&subtype=earring&type=jewelry&select_server=0",
+        "paginas_indicadas": 3,
+        "paginas_lidas": 3
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Jewelry and Accessories / Earrings",
+        "url": "https://l2db.club/?show=items&subtype=earring&type=jewelry&select_server=1",
+        "paginas_indicadas": 3,
+        "paginas_lidas": 3
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Jewelry and Accessories / Rings",
+        "url": "https://l2db.club/?show=items&subtype=ring&type=jewelry&select_server=0",
+        "paginas_indicadas": 3,
+        "paginas_lidas": 3
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Jewelry and Accessories / Accessories",
+        "url": "https://l2db.club/?show=items&subtype=hair&type=accessory&select_server=0",
+        "paginas_indicadas": 11,
+        "paginas_lidas": 11
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Jewelry and Accessories / Rings",
+        "url": "https://l2db.club/?show=items&subtype=ring&type=jewelry&select_server=1",
+        "paginas_indicadas": 3,
+        "paginas_lidas": 3
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Jewelry and Accessories / Epic Jewelry",
+        "url": "https://l2db.club/?show=items&subtype=epic&type=jewelry&select_server=1",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Jewelry and Accessories / Epic Jewelry",
+        "url": "https://l2db.club/?show=items&subtype=epic&type=jewelry&select_server=0",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Jewelry and Accessories / Accessories",
+        "url": "https://l2db.club/?show=items&subtype=hair&type=accessory&select_server=1",
+        "paginas_indicadas": 11,
+        "paginas_lidas": 11
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Jewelry and Accessories / Left hand Bracelets",
+        "url": "https://l2db.club/?show=items&subtype=lbracelet&type=accessory&select_server=0",
+        "paginas_indicadas": 4,
+        "paginas_lidas": 4
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Jewelry and Accessories / Left hand Bracelets",
+        "url": "https://l2db.club/?show=items&subtype=lbracelet&type=accessory&select_server=1",
+        "paginas_indicadas": 4,
+        "paginas_lidas": 4
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Jewelry and Accessories / Right hand Bracelets",
+        "url": "https://l2db.club/?show=items&subtype=rbracelet&type=accessory&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Jewelry and Accessories / Right hand Bracelets",
+        "url": "https://l2db.club/?show=items&subtype=rbracelet&type=accessory&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Jewelry and Accessories / Talismans",
+        "url": "https://l2db.club/?show=items&subtype=deco1&type=accessory&select_server=0",
+        "paginas_indicadas": 3,
+        "paginas_lidas": 3
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Recipes / level 1",
+        "url": "https://l2db.club/?show=recipes&subtype=1&type=1&select_server=0",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Jewelry and Accessories / Talismans",
+        "url": "https://l2db.club/?show=items&subtype=deco1&type=accessory&select_server=1",
+        "paginas_indicadas": 3,
+        "paginas_lidas": 3
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Recipes / level 1",
+        "url": "https://l2db.club/?show=recipes&subtype=1&type=1&select_server=1",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Recipes / level 2",
+        "url": "https://l2db.club/?show=recipes&subtype=2&type=1&select_server=0",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Recipes / level 3",
+        "url": "https://l2db.club/?show=recipes&subtype=3&type=1&select_server=0",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Recipes / level 2",
+        "url": "https://l2db.club/?show=recipes&subtype=2&type=1&select_server=1",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Recipes / level 3",
+        "url": "https://l2db.club/?show=recipes&subtype=3&type=1&select_server=1",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Recipes / level 5",
+        "url": "https://l2db.club/?show=recipes&subtype=5&type=1&select_server=0",
+        "paginas_indicadas": 4,
+        "paginas_lidas": 4
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Recipes / level 4",
+        "url": "https://l2db.club/?show=recipes&subtype=4&type=1&select_server=0",
+        "paginas_indicadas": 4,
+        "paginas_lidas": 4
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Recipes / level 4",
+        "url": "https://l2db.club/?show=recipes&subtype=4&type=1&select_server=1",
+        "paginas_indicadas": 4,
+        "paginas_lidas": 4
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Recipes / level 7",
+        "url": "https://l2db.club/?show=recipes&subtype=7&type=1&select_server=0",
+        "paginas_indicadas": 6,
+        "paginas_lidas": 6
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Recipes / level 7",
+        "url": "https://l2db.club/?show=recipes&subtype=7&type=1&select_server=1",
+        "paginas_indicadas": 6,
+        "paginas_lidas": 6
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Recipes / level 6",
+        "url": "https://l2db.club/?show=recipes&subtype=6&type=1&select_server=0",
+        "paginas_indicadas": 5,
+        "paginas_lidas": 5
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Recipes / level 5",
+        "url": "https://l2db.club/?show=recipes&subtype=5&type=1&select_server=1",
+        "paginas_indicadas": 4,
+        "paginas_lidas": 4
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Recipes / level 6",
+        "url": "https://l2db.club/?show=recipes&subtype=6&type=1&select_server=1",
+        "paginas_indicadas": 5,
+        "paginas_lidas": 5
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Recipes / level 8",
+        "url": "https://l2db.club/?show=recipes&subtype=8&type=1&select_server=0",
+        "paginas_indicadas": 3,
+        "paginas_lidas": 3
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Recipes / level 8",
+        "url": "https://l2db.club/?show=recipes&subtype=8&type=1&select_server=1",
+        "paginas_indicadas": 3,
+        "paginas_lidas": 3
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Recipes / level 9",
+        "url": "https://l2db.club/?show=recipes&subtype=9&type=1&select_server=0",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Other / Crafting materials",
+        "url": "https://l2db.club/?show=items&subtype=material&type=other&select_server=0",
+        "paginas_indicadas": 26,
+        "paginas_lidas": 26
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Recipes / level 9",
+        "url": "https://l2db.club/?show=recipes&subtype=9&type=1&select_server=1",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Other / Attribute",
+        "url": "https://l2db.club/?show=items&subtype=attribute&type=other&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Other / Attribute",
+        "url": "https://l2db.club/?show=items&subtype=attribute&type=other&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Other / Weapon Runes",
+        "url": "https://l2db.club/?show=items&subtype=weapon_rune&type=other&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Other / Enchant",
+        "url": "https://l2db.club/?show=items&subtype=enchant&type=other&select_server=0",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Other / Crafting materials",
+        "url": "https://l2db.club/?show=items&subtype=material&type=other&select_server=1",
+        "paginas_indicadas": 27,
+        "paginas_lidas": 27
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Other / Enchant",
+        "url": "https://l2db.club/?show=items&subtype=enchant&type=other&select_server=1",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Other / Life Stones",
+        "url": "https://l2db.club/?show=items&subtype=life_stone&type=other&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Other / Weapon Runes",
+        "url": "https://l2db.club/?show=items&subtype=weapon_rune&type=other&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Other / Buff Scrolls",
+        "url": "https://l2db.club/?show=items&subtype=scroll_buff&type=other&select_server=0",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Other / Life Stones",
+        "url": "https://l2db.club/?show=items&subtype=life_stone&type=other&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Other / Buff Scrolls",
+        "url": "https://l2db.club/?show=items&subtype=scroll_buff&type=other&select_server=1",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Other / Teleportation Scrolls",
+        "url": "https://l2db.club/?show=items&subtype=scroll_escape&type=other&select_server=0",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Other / Transformation scrolls",
+        "url": "https://l2db.club/?show=items&subtype=scroll_tf&type=other&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Other / Scrolls of Resurrection",
+        "url": "https://l2db.club/?show=items&subtype=scroll_resurrection&type=other&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Other / Transformation scrolls",
+        "url": "https://l2db.club/?show=items&subtype=scroll_tf&type=other&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Other / Elixirs",
+        "url": "https://l2db.club/?show=items&subtype=elixir&type=other&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Other / Elixirs",
+        "url": "https://l2db.club/?show=items&subtype=elixir&type=other&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Other / Teleportation Scrolls",
+        "url": "https://l2db.club/?show=items&subtype=scroll_escape&type=other&select_server=1",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Other / Scrolls of Resurrection",
+        "url": "https://l2db.club/?show=items&subtype=scroll_resurrection&type=other&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Other / Other Consumables",
+        "url": "https://l2db.club/?show=items&subtype=consumable&type=other&select_server=1",
+        "paginas_indicadas": 11,
+        "paginas_lidas": 11
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Other / Runes",
+        "url": "https://l2db.club/?show=items&subtype=rune&type=other&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Other / Runes",
+        "url": "https://l2db.club/?show=items&subtype=rune&type=other&select_server=1",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Other / Arrows/Bolts",
+        "url": "https://l2db.club/?show=items&subtype=arrow&type=other&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Other / Other Consumables",
+        "url": "https://l2db.club/?show=items&subtype=consumable&type=other&select_server=0",
+        "paginas_indicadas": 10,
+        "paginas_lidas": 10
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Other / Shots",
+        "url": "https://l2db.club/?show=items&subtype=shot&type=other&select_server=0",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Other / Shots",
+        "url": "https://l2db.club/?show=items&subtype=shot&type=other&select_server=1",
+        "paginas_indicadas": 2,
+        "paginas_lidas": 2
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Other / Arrows/Bolts",
+        "url": "https://l2db.club/?show=items&subtype=arrow&type=other&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Other / Lures",
+        "url": "https://l2db.club/?show=items&subtype=lure&type=other&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Other / Dyes",
+        "url": "https://l2db.club/?show=items&subtype=dye&type=other&select_server=0",
+        "paginas_indicadas": 13,
+        "paginas_lidas": 13
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Other / Lures",
+        "url": "https://l2db.club/?show=items&subtype=lure&type=other&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Other / Dyes",
+        "url": "https://l2db.club/?show=items&subtype=dye&type=other&select_server=1",
+        "paginas_indicadas": 13,
+        "paginas_lidas": 13
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Other / Quest Items",
+        "url": "https://l2db.club/?show=items&subtype=quest&type=other&select_server=0",
+        "paginas_indicadas": 84,
+        "paginas_lidas": 84
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Other",
+        "url": "https://l2db.club/?show=items&subtype=etc&type=other&select_server=0",
+        "paginas_indicadas": 51,
+        "paginas_lidas": 51
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Other / Quest Items",
+        "url": "https://l2db.club/?show=items&subtype=quest&type=other&select_server=1",
+        "paginas_indicadas": 84,
+        "paginas_lidas": 84
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Other",
+        "url": "https://l2db.club/?show=items&subtype=etc&type=other&select_server=1",
+        "paginas_indicadas": 53,
+        "paginas_lidas": 53
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Armor sets / No Grade",
+        "url": "https://l2db.club/?grade=0&show=sets&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Armor sets / D Grade",
+        "url": "https://l2db.club/?grade=1&show=sets&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Armor sets / No Grade",
+        "url": "https://l2db.club/?grade=0&show=sets&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Armor sets / C Grade",
+        "url": "https://l2db.club/?grade=2&show=sets&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Armor sets / D Grade",
+        "url": "https://l2db.club/?grade=1&show=sets&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Armor sets / C Grade",
+        "url": "https://l2db.club/?grade=2&show=sets&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Armor sets / B Grade",
+        "url": "https://l2db.club/?grade=3&show=sets&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Armor sets / B Grade",
+        "url": "https://l2db.club/?grade=3&show=sets&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Armor sets / A Grade",
+        "url": "https://l2db.club/?grade=4&show=sets&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Human Fighter",
+        "url": "https://l2db.club/?class=0&race=0&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Warrior",
+        "url": "https://l2db.club/?class=1&race=0&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Human Knight",
+        "url": "https://l2db.club/?class=4&race=0&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Armor sets / A Grade",
+        "url": "https://l2db.club/?grade=4&show=sets&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Rogue",
+        "url": "https://l2db.club/?class=7&race=0&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Warlord",
+        "url": "https://l2db.club/?class=3&race=0&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Gladiator",
+        "url": "https://l2db.club/?class=2&race=0&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Paladin",
+        "url": "https://l2db.club/?class=5&race=0&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "items",
+        "grupo": "Armor sets / S Grade",
+        "url": "https://l2db.club/?grade=5&show=sets&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Dark Avenger",
+        "url": "https://l2db.club/?class=6&race=0&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Hawkeye",
+        "url": "https://l2db.club/?class=9&race=0&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Treasure Hunter",
+        "url": "https://l2db.club/?class=8&race=0&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Phoenix Knight",
+        "url": "https://l2db.club/?class=90&race=0&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Duelist",
+        "url": "https://l2db.club/?class=88&race=0&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Dreadnought",
+        "url": "https://l2db.club/?class=89&race=0&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Hell Knight",
+        "url": "https://l2db.club/?class=91&race=0&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Sagittarius",
+        "url": "https://l2db.club/?class=92&race=0&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Human Mystic",
+        "url": "https://l2db.club/?class=10&race=0&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Adventurer",
+        "url": "https://l2db.club/?class=93&race=0&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Human Wizard",
+        "url": "https://l2db.club/?class=11&race=0&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Sorcerer",
+        "url": "https://l2db.club/?class=12&race=0&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Necromancer",
+        "url": "https://l2db.club/?class=13&race=0&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Cleric",
+        "url": "https://l2db.club/?class=15&race=0&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Prophet",
+        "url": "https://l2db.club/?class=17&race=0&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Warlock",
+        "url": "https://l2db.club/?class=14&race=0&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Bishop",
+        "url": "https://l2db.club/?class=16&race=0&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Soultaker",
+        "url": "https://l2db.club/?class=95&race=0&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Arcana Lord",
+        "url": "https://l2db.club/?class=96&race=0&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "items",
+        "grupo": "Armor sets / S Grade",
+        "url": "https://l2db.club/?grade=5&show=sets&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Archmage",
+        "url": "https://l2db.club/?class=94&race=0&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Cardinal",
+        "url": "https://l2db.club/?class=97&race=0&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Hierophant",
+        "url": "https://l2db.club/?class=98&race=0&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Elven Fighter",
+        "url": "https://l2db.club/?class=18&race=1&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Elven Knight",
+        "url": "https://l2db.club/?class=19&race=1&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Swordsinger",
+        "url": "https://l2db.club/?class=21&race=1&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Elven Scout",
+        "url": "https://l2db.club/?class=22&race=1&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Temple Knight",
+        "url": "https://l2db.club/?class=20&race=1&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Plains Walker",
+        "url": "https://l2db.club/?class=23&race=1&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Eva's Templar",
+        "url": "https://l2db.club/?class=99&race=1&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Silver Ranger",
+        "url": "https://l2db.club/?class=24&race=1&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Sword Muse",
+        "url": "https://l2db.club/?class=100&race=1&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Elven Mystic",
+        "url": "https://l2db.club/?class=25&race=1&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Elven Wizard",
+        "url": "https://l2db.club/?class=26&race=1&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Elven Oracle",
+        "url": "https://l2db.club/?class=29&race=1&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Spellsinger",
+        "url": "https://l2db.club/?class=27&race=1&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Moonlight Sentinel",
+        "url": "https://l2db.club/?class=102&race=1&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Elemental Summoner",
+        "url": "https://l2db.club/?class=28&race=1&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Wind Rider",
+        "url": "https://l2db.club/?class=101&race=1&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Elemental Master",
+        "url": "https://l2db.club/?class=104&race=1&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Mystic Muse",
+        "url": "https://l2db.club/?class=103&race=1&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Elven Elder",
+        "url": "https://l2db.club/?class=30&race=1&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Eva's Saint",
+        "url": "https://l2db.club/?class=105&race=1&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Palus Knight",
+        "url": "https://l2db.club/?class=32&race=2&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Dark Fighter",
+        "url": "https://l2db.club/?class=31&race=2&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Abyss Walker",
+        "url": "https://l2db.club/?class=36&race=2&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Bladedancer",
+        "url": "https://l2db.club/?class=34&race=2&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Shillien Knight",
+        "url": "https://l2db.club/?class=33&race=2&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Assassin",
+        "url": "https://l2db.club/?class=35&race=2&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Phantom Ranger",
+        "url": "https://l2db.club/?class=37&race=2&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Shillien Templar",
+        "url": "https://l2db.club/?class=106&race=2&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Ghost Sentinel",
+        "url": "https://l2db.club/?class=109&race=2&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Ghost Hunter",
+        "url": "https://l2db.club/?class=108&race=2&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Dark Wizard",
+        "url": "https://l2db.club/?class=39&race=2&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Shillien Oracle",
+        "url": "https://l2db.club/?class=42&race=2&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Spellhowler",
+        "url": "https://l2db.club/?class=40&race=2&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Dark Mystic",
+        "url": "https://l2db.club/?class=38&race=2&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Spectral Dancer",
+        "url": "https://l2db.club/?class=107&race=2&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Storm Screamer",
+        "url": "https://l2db.club/?class=110&race=2&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Phantom Summoner",
+        "url": "https://l2db.club/?class=41&race=2&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Shillien Saint",
+        "url": "https://l2db.club/?class=112&race=2&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Shillien Elder",
+        "url": "https://l2db.club/?class=43&race=2&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Spectral Master",
+        "url": "https://l2db.club/?class=111&race=2&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Orc Fighter",
+        "url": "https://l2db.club/?class=44&race=3&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Orc Mystic",
+        "url": "https://l2db.club/?class=49&race=3&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Destroyer",
+        "url": "https://l2db.club/?class=46&race=3&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Orc Shaman",
+        "url": "https://l2db.club/?class=50&race=3&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Orc Monk",
+        "url": "https://l2db.club/?class=47&race=3&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Orc Raider",
+        "url": "https://l2db.club/?class=45&race=3&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Tyrant",
+        "url": "https://l2db.club/?class=48&race=3&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Titan",
+        "url": "https://l2db.club/?class=113&race=3&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Warcryer",
+        "url": "https://l2db.club/?class=52&race=3&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Overlord",
+        "url": "https://l2db.club/?class=51&race=3&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Grand Khavatari",
+        "url": "https://l2db.club/?class=114&race=3&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Dominator",
+        "url": "https://l2db.club/?class=115&race=3&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Doomcryer",
+        "url": "https://l2db.club/?class=116&race=3&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Scavenger",
+        "url": "https://l2db.club/?class=54&race=4&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Artisan",
+        "url": "https://l2db.club/?class=56&race=4&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Bounty Hunter",
+        "url": "https://l2db.club/?class=55&race=4&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Fortune Seeker",
+        "url": "https://l2db.club/?class=117&race=4&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Dwarven Fighter",
+        "url": "https://l2db.club/?class=53&race=4&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Warsmith",
+        "url": "https://l2db.club/?class=57&race=4&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Warrior",
+        "url": "https://l2db.club/?class=1&race=0&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Human Fighter",
+        "url": "https://l2db.club/?class=0&race=0&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Human Knight",
+        "url": "https://l2db.club/?class=4&race=0&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "talking-island",
+        "secao": "skills",
+        "grupo": "Races / Humans / Maestro",
+        "url": "https://l2db.club/?class=118&race=4&show=skills&type=player&select_server=0",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Rogue",
+        "url": "https://l2db.club/?class=7&race=0&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Paladin",
+        "url": "https://l2db.club/?class=5&race=0&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Warlord",
+        "url": "https://l2db.club/?class=3&race=0&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Gladiator",
+        "url": "https://l2db.club/?class=2&race=0&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Treasure Hunter",
+        "url": "https://l2db.club/?class=8&race=0&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Hawkeye",
+        "url": "https://l2db.club/?class=9&race=0&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Dark Avenger",
+        "url": "https://l2db.club/?class=6&race=0&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Dreadnought",
+        "url": "https://l2db.club/?class=89&race=0&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Duelist",
+        "url": "https://l2db.club/?class=88&race=0&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Sagittarius",
+        "url": "https://l2db.club/?class=92&race=0&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Adventurer",
+        "url": "https://l2db.club/?class=93&race=0&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Hell Knight",
+        "url": "https://l2db.club/?class=91&race=0&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Phoenix Knight",
+        "url": "https://l2db.club/?class=90&race=0&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Human Mystic",
+        "url": "https://l2db.club/?class=10&race=0&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Cleric",
+        "url": "https://l2db.club/?class=15&race=0&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Human Wizard",
+        "url": "https://l2db.club/?class=11&race=0&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Sorcerer",
+        "url": "https://l2db.club/?class=12&race=0&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Warlock",
+        "url": "https://l2db.club/?class=14&race=0&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Necromancer",
+        "url": "https://l2db.club/?class=13&race=0&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Bishop",
+        "url": "https://l2db.club/?class=16&race=0&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Prophet",
+        "url": "https://l2db.club/?class=17&race=0&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Archmage",
+        "url": "https://l2db.club/?class=94&race=0&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Soultaker",
+        "url": "https://l2db.club/?class=95&race=0&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Arcana Lord",
+        "url": "https://l2db.club/?class=96&race=0&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Hierophant",
+        "url": "https://l2db.club/?class=98&race=0&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Cardinal",
+        "url": "https://l2db.club/?class=97&race=0&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Elven Fighter",
+        "url": "https://l2db.club/?class=18&race=1&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Elven Knight",
+        "url": "https://l2db.club/?class=19&race=1&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Plains Walker",
+        "url": "https://l2db.club/?class=23&race=1&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Temple Knight",
+        "url": "https://l2db.club/?class=20&race=1&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Elven Scout",
+        "url": "https://l2db.club/?class=22&race=1&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Swordsinger",
+        "url": "https://l2db.club/?class=21&race=1&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Silver Ranger",
+        "url": "https://l2db.club/?class=24&race=1&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Wind Rider",
+        "url": "https://l2db.club/?class=101&race=1&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Eva's Templar",
+        "url": "https://l2db.club/?class=99&race=1&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Sword Muse",
+        "url": "https://l2db.club/?class=100&race=1&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Moonlight Sentinel",
+        "url": "https://l2db.club/?class=102&race=1&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Elven Oracle",
+        "url": "https://l2db.club/?class=29&race=1&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Elven Mystic",
+        "url": "https://l2db.club/?class=25&race=1&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Spellsinger",
+        "url": "https://l2db.club/?class=27&race=1&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Elven Wizard",
+        "url": "https://l2db.club/?class=26&race=1&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Elemental Summoner",
+        "url": "https://l2db.club/?class=28&race=1&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Elven Elder",
+        "url": "https://l2db.club/?class=30&race=1&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Eva's Saint",
+        "url": "https://l2db.club/?class=105&race=1&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Mystic Muse",
+        "url": "https://l2db.club/?class=103&race=1&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Elemental Master",
+        "url": "https://l2db.club/?class=104&race=1&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Dark Fighter",
+        "url": "https://l2db.club/?class=31&race=2&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Bladedancer",
+        "url": "https://l2db.club/?class=34&race=2&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Palus Knight",
+        "url": "https://l2db.club/?class=32&race=2&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Shillien Knight",
+        "url": "https://l2db.club/?class=33&race=2&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Abyss Walker",
+        "url": "https://l2db.club/?class=36&race=2&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Phantom Ranger",
+        "url": "https://l2db.club/?class=37&race=2&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Assassin",
+        "url": "https://l2db.club/?class=35&race=2&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Spectral Dancer",
+        "url": "https://l2db.club/?class=107&race=2&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Ghost Hunter",
+        "url": "https://l2db.club/?class=108&race=2&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Dark Mystic",
+        "url": "https://l2db.club/?class=38&race=2&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Shillien Templar",
+        "url": "https://l2db.club/?class=106&race=2&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Ghost Sentinel",
+        "url": "https://l2db.club/?class=109&race=2&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Shillien Oracle",
+        "url": "https://l2db.club/?class=42&race=2&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Dark Wizard",
+        "url": "https://l2db.club/?class=39&race=2&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Spellhowler",
+        "url": "https://l2db.club/?class=40&race=2&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Storm Screamer",
+        "url": "https://l2db.club/?class=110&race=2&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Shillien Elder",
+        "url": "https://l2db.club/?class=43&race=2&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Spectral Master",
+        "url": "https://l2db.club/?class=111&race=2&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Phantom Summoner",
+        "url": "https://l2db.club/?class=41&race=2&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Shillien Saint",
+        "url": "https://l2db.club/?class=112&race=2&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Orc Mystic",
+        "url": "https://l2db.club/?class=49&race=3&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Orc Raider",
+        "url": "https://l2db.club/?class=45&race=3&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Orc Fighter",
+        "url": "https://l2db.club/?class=44&race=3&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Orc Monk",
+        "url": "https://l2db.club/?class=47&race=3&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Tyrant",
+        "url": "https://l2db.club/?class=48&race=3&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Orc Shaman",
+        "url": "https://l2db.club/?class=50&race=3&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Destroyer",
+        "url": "https://l2db.club/?class=46&race=3&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Warcryer",
+        "url": "https://l2db.club/?class=52&race=3&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Titan",
+        "url": "https://l2db.club/?class=113&race=3&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Grand Khavatari",
+        "url": "https://l2db.club/?class=114&race=3&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Overlord",
+        "url": "https://l2db.club/?class=51&race=3&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Dominator",
+        "url": "https://l2db.club/?class=115&race=3&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Doomcryer",
+        "url": "https://l2db.club/?class=116&race=3&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Scavenger",
+        "url": "https://l2db.club/?class=54&race=4&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Artisan",
+        "url": "https://l2db.club/?class=56&race=4&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Bounty Hunter",
+        "url": "https://l2db.club/?class=55&race=4&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Warsmith",
+        "url": "https://l2db.club/?class=57&race=4&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Dwarven Fighter",
+        "url": "https://l2db.club/?class=53&race=4&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Fortune Seeker",
+        "url": "https://l2db.club/?class=117&race=4&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      },
+      {
+        "servidor": "dion",
+        "secao": "skills",
+        "grupo": "Races / Humans / Maestro",
+        "url": "https://l2db.club/?class=118&race=4&show=skills&type=player&select_server=1",
+        "paginas_indicadas": 1,
+        "paginas_lidas": 1
+      }
+    ],
+    "completo": true,
+    "escopo": "Índice das listagens públicas navegáveis. Dados detalhados de drop, spoil, coordenadas, receitas, etapas de missões e textos de habilidades estão nas fichas externas. Gráficos e descrições integrais não são espelhados."
+  },
+  "classic_fichas": {
+    "indexados": 31450,
+    "fichas_com_dados": 11774,
+    "completos_por_consulta": 11772,
+    "niveis_identificados_na_mesma_ficha": 2,
+    "por_servidor": {
+      "talking-island": {
+        "items": {
+          "indexados": 7075,
+          "fichas_com_dados": 3895
+        },
+        "npcs": {
+          "indexados": 1797,
+          "fichas_com_dados": 1797
+        },
+        "skills": {
+          "indexados": 6652,
+          "fichas_com_dados": 3
+        },
+        "quests": {
+          "indexados": 176,
+          "fichas_com_dados": 176
+        }
+      },
+      "dion": {
+        "items": {
+          "indexados": 7183,
+          "fichas_com_dados": 3907
+        },
+        "npcs": {
+          "indexados": 1821,
+          "fichas_com_dados": 1821
+        },
+        "skills": {
+          "indexados": 6571,
+          "fichas_com_dados": 0
+        },
+        "quests": {
+          "indexados": 175,
+          "fichas_com_dados": 175
+        }
+      }
+    },
+    "faltam": 19676,
+    "erros": [],
+    "completo": false,
+    "linhas_loot": 32441,
+    "pontos": 28292,
+    "linhas_fontes_de_itens": 20014,
+    "arvores_de_receita": 1474,
+    "etapas_de_quest": 2758
+  },
+  "data_do_indice_classic": "2026-12-10T18:42:38+00:00",
+  "data_das_fichas_classic": "2026-12-10T19:50:11+00:00",
+  "classic_referencias_adicionais": {
+    "referencias_descobertas": 1056,
+    "fichas_com_dados": 0,
+    "indisponiveis": 0,
+    "faltam": 1056,
+    "erros": [],
+    "indices_concluidos": false,
+    "completo": false
+  }
+}

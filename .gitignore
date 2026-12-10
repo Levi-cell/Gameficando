@@ -1,0 +1,11 @@
+.idea/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.tmp
+*.log
+.env
+.env.*
+ferramentas/classic/cache-*/
+ferramentas/classic/dados/

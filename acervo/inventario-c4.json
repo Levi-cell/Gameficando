@@ -1,0 +1,23 @@
+{
+  "fonte": "https://github.com/VIRRILIS/l2j_mobius/blob/512f97c0de2b15b285cd9eca88ddbb2473f865d5/L2J_Mobius_C4_ScionsOfDestiny/",
+  "revisao": "512f97c0de2b15b285cd9eca88ddbb2473f865d5",
+  "registros": {
+    "item": 7849,
+    "skill": 1959,
+    "npc": 6583,
+    "class": 89,
+    "quest": 294
+  },
+  "relacoes_drop_spoil": 26204,
+  "spawns": 38064,
+  "npcs_com_coordenadas": 3220,
+  "receitas": 782,
+  "loot_sem_ids": 1170,
+  "referencias_nao_resolvidas": {
+    "definicoes_repetidas_skill": 1
+  },
+  "variaveis_de_npcs_de_quests_sem_resolver": 11,
+  "observacao_regioes": "Região aproximada da grade de teleporte do datapack. As coordenadas XYZ são os pontos de aparição.",
+  "observacao_missoes": "Vínculos extraídos de declarações estáticas dos scripts. O link da fonte permite consultar etapas e condições.",
+  "licenca": "Os cabeçalhos dos scripts da revisão indicam GNU GPL versão 3 ou posterior. Consulte ATRIBUICAO-C4.md."
+}

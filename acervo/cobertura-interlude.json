@@ -1,0 +1,51 @@
+{
+  "fonte": {
+    "name": "Lineage 2 API · Interlude (aCis)",
+    "url": "https://github.com/cuteshaun/lineage2-api/tree/323a809618ff864ba604e082ba80c7a3615a9441",
+    "note": "Base comunitária aCis Interlude. Coordenadas vêm dos spawns; nomes de zonas são aproximações por proximidade. Chances por entrada na referência x1."
+  },
+  "revisao": "323a809618ff864ba604e082ba80c7a3615a9441",
+  "sha256_dos_arquivos_de_origem": {
+    "items.json": "f952588ff18e06a8728605d4ff5d30a0a876a77414ee1ac4160f47a7bf1fa14c",
+    "npcs.json": "f93a537b5dee9fd8645043e5d90a9b627e0bc0647070fa214c9e9ba21182acdc",
+    "skills.json": "059f77a51fb0b9808483aa4a96c5625d86baab44f4947b1bc6cc6d2e1cb24415",
+    "classes.json": "63f2dcaf72599fe7474b9d26e45babb2df1e596ff727db84b2c0cb239d2ea602",
+    "quests.json": "8669f20cae030f31f5963317b9ddc9012d47cefb55eae4c7cf3c33972af4ce37",
+    "questname.json": "d341592827f55031ac4711efb23d143cb3eab3823582937e48a9d9e711b1f678",
+    "drops.json": "ea0a341f14ad2a42335e4c5153c05338110e518fe0811139f7fa39fa93e6a53f",
+    "spawns.json": "7405089090eeb2c82e2d4814387e3ac6f2a953cb113e6adedc68889da7938f11",
+    "huntingzones.json": "c9b32b4639d3cf33983316d9e5afad80a3f9be76e58b1db8ebc8a789e7b38620",
+    "regions.json": "938d5c6ae126c4a63bf1c3a000650fc511d311f818115b74dabffa753b404aa5",
+    "recipes.json": "9d66660e23a42b715d5048ae6133bdca11eea5435e975edef101f13f06b080e2",
+    "armor-sets.json": "61a01ec35162ebf064b655b0a9c69e06085a4c7cfd281586d32ae401127296dc",
+    "buylists.json": "7f479eadb0c5fd70124f23a25dead64b42c4dc0b314a9c44702d429321f8802d",
+    "hennas.json": "7a12c427d1370a99e03237fecdfa08cf4056f04c0b1beee25c892e360bc38e8d",
+    "multisells.json": "f8877dfaebb34877ed11eaa187c6f9250f680a35a26b590a33d0bc2d980b3c37",
+    "spellbooks.json": "6155ea1f045ea88cf08fff5cf98d734428ebbb8f71fa97ba38b74db465bf6eda",
+    "LICENSE": "70dc7ae0cdaba94a1ed0861ebaffed0c71b99de02014c6965eb1e0b637a54d82"
+  },
+  "contagem": {
+    "registros": {
+      "item": 9206,
+      "npc": 6472,
+      "skill": 2651,
+      "class": 89,
+      "quest": 342
+    },
+    "niveis_habilidades": 15308,
+    "missoes_servidor": 329,
+    "missoes_parciais_cliente": 13,
+    "npc_com_lista_de_drop": 2376,
+    "relacoes": {
+      "drop": 24918,
+      "spoil": 4613
+    },
+    "spawns": 40878,
+    "zonas": 209,
+    "taxas_fora_da_escala_na_fonte": 2,
+    "referencias_externas_sem_ficha_omitidas_da_navegacao": {}
+  },
+  "taxas": "Cada entrada da fonte já está na escala de um milhão. Percentual = valor bruto / 10.000. Categoria -1 é spoil. Não se multiplica por chance de grupo. Entradas acima da escala foram preservadas no arquivo de dados, sem apresentar probabilidade impossível na interface.",
+  "zonas": "Zona mais frequente entre as âncoras a até 10.000 unidades de um spawn; empate pelo menor ID. O caso Queen Ant segue o ajuste documentado da fonte. Coordenadas completas no arquivo.",
+  "conteudo": "Arquivo ZIP contém as tabelas factuais locais, inclusive atributos, missões, níveis de habilidades, spawns e progressão de classes. Descrições narrativas do cliente foram omitidas. A licença e o aviso de origem acompanham os dados."
+}

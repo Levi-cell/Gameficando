@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#111a17">
+  <title>Prelude Codex · Biblioteca de Aden</title>
+  <link rel="stylesheet" href="codex.css">
+  <script src="data/catalog.js" defer></script>
+  <script src="codex.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#catalogo">Ir ao catálogo</a>
+  <header class="sitehead">
+    <div class="headinner">
+      <a class="brand" href="#" id="home" aria-label="Prelude Codex, início">
+        <span class="sigil" aria-hidden="true"><i></i></span>
+        <span><strong>Prelude Codex</strong><small>Lineage II</small></span>
+      </a>
+      <nav class="primary" aria-label="Navegação principal">
+        <button id="nav-atlas" class="navitem active" type="button">Explorar</button>
+        <button id="nav-journal" class="navitem" type="button">Diário de caça <span class="count" id="nav-count" hidden></span></button>
+        <button id="nav-guide" class="navitem" type="button" hidden>Guia da fonte</button>
+      </nav>
+      <label class="version"><span>Crônica</span><select id="version" aria-label="Crônica ou edição de referência"></select></label>
+    </div>
+  </header>
+  <main>
+    <div id="explore">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-visual" aria-hidden="true"></div>
+        <div class="hero-fade" aria-hidden="true"></div>
+        <div class="hero-inner">
+          <div class="hero-edition"><span class="gold-rule"></span><span id="hero-edition">Lineage II</span></div>
+          <h1 id="hero-title">Biblioteca de <em>Aden</em></h1>
+          <p>Encontre o item que procura, descubra quem o deixa cair e planeje sua próxima caça.</p>
+          <form class="searchbar" id="search-form" role="search">
+            <span class="lens" aria-hidden="true"></span>
+            <label class="sr" for="query">Buscar no catálogo</label><input id="query" type="search" placeholder="Buscar item, monstro, classe…" autocomplete="off">
+            <button type="submit" aria-label="Pesquisar no catálogo"><span aria-hidden="true">→</span></button>
+          </form>
+        </div>
+      </section>
+      <div class="content">
+        <section aria-labelledby="catalogo" class="catalog">
+          <div class="section-title"><h2 id="catalogo" tabindex="-1">Catálogo</h2><span class="ornament" aria-hidden="true"></span></div>
+          <div class="types" id="types" aria-label="Categorias"></div>
+          <div class="filters" aria-label="Filtros de consulta">
+            <div class="range"><label for="minlevel">Nível</label><input type="number" min="0" max="999" placeholder="Mín." id="minlevel" aria-label="Nível mínimo"><span aria-hidden="true">–</span><input type="number" min="0" max="999" placeholder="Máx." id="maxlevel" aria-label="Nível máximo"></div>
+            <div class="method"><label for="method">Obtenção</label><select id="method"><option value="">Todas</option><option value="drop">Drop</option><option value="spoil">Spoil</option></select></div>
+            <button class="chip" type="button" id="group-filter" hidden></button>
+            <button class="subtle" type="button" id="clear" hidden>Limpar filtros</button>
+          </div>
+          <div class="result-intro"><span id="total" aria-live="polite"></span><span id="current-range"></span></div>
+          <div id="results"></div>
+          <nav class="pager" id="pager" aria-label="Páginas do catálogo"></nav>
+        </section>
+        <aside class="side">
+          <section class="journal-card">
+            <span class="journal-icon" aria-hidden="true"></span>
+            <h2>Diário de caça</h2>
+            <div id="journal-summary"></div>
+            <button class="side-link" id="open-journal" type="button">Abrir diário <span aria-hidden="true">↗</span></button>
+          </section>
+          <section class="navigation-card" id="resources" hidden><h3>Guia da fonte</h3><p id="resource-info"></p><button type="button" id="open-guide" class="side-link">Consultar seções <span aria-hidden="true">↗</span></button></section>
+        </aside>
+      </div>
+    </div>
+    <section class="journal-page" id="journal" hidden aria-labelledby="journal-title">
+      <div class="hero-edition"><span class="gold-rule"></span><span>Meu progresso</span></div>
+      <h1 id="journal-title" tabindex="-1">Diário de <em>caça</em></h1>
+      <p class="intro">Suas metas e quantidades ficam salvas neste navegador. Registre aqui os itens que conseguiu no jogo.</p>
+      <div id="storage-warning" role="status" hidden>Este navegador bloqueou o armazenamento local. As alterações valem apenas nesta sessão.</div>
+      <div id="journal-list"></div>
+      <button id="back-catalog" class="outline-button" type="button">Voltar ao catálogo</button>
+    </section>
+  </main>
+  <footer><span>Prelude Codex</span><span>Biblioteca de Lineage II</span></footer>
+  <dialog id="detail" aria-labelledby="detail-name">
+    <div class="dialog-top"><span id="detail-edition"></span><button type="button" id="close" aria-label="Fechar ficha">×</button></div>
+    <div id="detail-body"></div>
+  </dialog>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="dialog-top"><span id="guide-edition"></span><button id="close-guide" type="button" aria-label="Fechar guia">×</button></div>
+    <div class="guide-body"><h2 id="guide-title">Guia da fonte</h2>
+      <div class="archive-links">
+        <a href="index.html?acervo=classic" id="other-catalog">Consultar arquivo Classic</a>
+        <a href="acervo/cobertura.html" target="_blank" rel="noopener">Cobertura por edição ↗</a>
+        <a href="acervo/catalogos-por-edicao.zip" download>Baixar dados em JSON ↓</a>
+      </div>
+      <div id="resource-links"></div>
+    </div>
+  </dialog>
+  <div id="notice" class="toast" role="status"></div>
+  <noscript>Ative o JavaScript para pesquisar o catálogo e usar o diário de caça.</noscript>
+</body>
+</html>
