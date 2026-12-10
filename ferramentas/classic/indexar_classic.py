@@ -20,7 +20,7 @@ import requests
 from lxml import html
 
 BASE = "https://l2db.club/"
-UA = "PreludeCodexReferenceIndex/1.0 (public navigation hyperlinks)"
+UA = "BibliotecaDeAdenReferenceIndex/1.0 (public navigation hyperlinks)"
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / "cache-indice"
 OUT = ROOT / "dados"

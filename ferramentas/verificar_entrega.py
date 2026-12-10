@@ -7,7 +7,7 @@ from zipfile import ZipFile
 site=Path(sys.argv[1])
 cov=json.loads((site/'acervo/cobertura.json').read_text('utf-8'))
 assert (site/'assets/aden.webp').read_bytes()[8:12] == b'WEBP'
-for arq in ['index.html','codex.css','codex.js','data/catalog.js','acervo/cobertura.html']:
+for arq in ['index.html','biblioteca.css','biblioteca.js','data/taxonomia.js','data/icones.js','data/detalhes.js','data/catalog.js','acervo/cobertura.html']:
     assert (site/arq).stat().st_size>0
 
 with ZipFile(site/'acervo/catalogos-por-edicao.zip') as z:

@@ -1,12 +1,12 @@
-# Prelude Codex
+# Biblioteca de Aden
 
 Abra **index.html** no Chrome, Edge ou Firefox. A consulta usa os arquivos desta pasta e funciona offline. Para mover o site para outro computador, copie a pasta inteira.
 
 ## Usar como jogador
 
 1. Escolha **C4 · Scions of Destiny** ou **C6 · Interlude** no alto da biblioteca. A busca, as fichas e as relações de drop seguem a crônica selecionada. O **Guia da fonte** dá acesso separado ao arquivo histórico de Talking Island e Dion.
-2. Busque um item pelo nome usado no jogo. Experimente **Steel**. Abra a ficha do material e veja os monstros associados. Os filtros distinguem o drop normal do spoil.
-3. Abra **Turek Orc Footman** na lista do Steel para consultar o monstro e suas coordenadas disponíveis. Você pode passar de uma informação para outra na mesma edição.
+2. Abra **Itens → Armas → Espadas** e selecione o ícone ou o nome de **Short Sword**. A ficha mostra os atributos da espada e os mercadores catalogados na crônica. Copie o endereço para compartilhar a lista filtrada ou a ficha.
+3. Para encontrar um material, busque **Steel** e consulte **Drop / Spoil**. Abra **Turek Orc Footman** para conferir o saque e as coordenadas daquela edição. O botão de voltar do navegador recupera a consulta.
 4. No diário, crie uma meta, como juntar 20 unidades de Steel. Depois de uma caçada, registre o que conseguiu. O progresso permanece no mesmo navegador e dispositivo. O jogador informa a quantidade manualmente.
 
 O diário é a parte gamificada: o jogador transforma uma consulta em uma meta concreta e pode voltar depois para acompanhar seu progresso. A wiki de classes continua disponível para leitura.
@@ -15,8 +15,8 @@ O diário é a parte gamificada: o jogador transforma uma consulta em uma meta c
 
 | Arquivo ou pasta | Para que serve |
 | --- | --- |
-| `index.html`, `codex.js` e `codex.css` | Interface da biblioteca, busca e diário. |
-| `assets/` | Ilustração de abertura. |
+| `index.html`, `biblioteca.js` e `biblioteca.css` | Interface da biblioteca, busca, navegação por endereço e diário. |
+| `assets/` | Ilustração de abertura e ícones do catálogo. |
 | `data/` | Catálogo em arquivos estáticos. O navegador carrega a edição selecionada. |
 | `acervo/cobertura.html` | Relatório legível com os totais da versão instalada e o andamento da importação Classic. |
 | `acervo/catalogos-por-edicao.zip` | JSON por edição e tipo de registro, relações de drop e spoil, guia de navegação e extratos do L2DB. |
@@ -30,6 +30,8 @@ O diário é a parte gamificada: o jogador transforma uma consulta em uma meta c
 - **Classic · Talking Island e Dion** reproduz os fatos publicados para cada servidor. As habilidades são indexadas por nível. A seção de equipamentos inclui as peças dos conjuntos. O menu **Play Free** abre o site do servidor. Mapas ilustrados, textos narrativos e demais materiais editoriais podem ser consultados no endereço original de cada ficha. [L2DB.club](https://l2db.club/).
 
 Os nomes do jogo permanecem na língua da fonte para que a busca encontre o mesmo item que aparece no cliente. A pasta local do cliente YOKAI serviu para verificar que tipo de arquivo estava disponível. Os valores de drop específicos do YOKAI dependem da configuração do servidor.
+
+As listas de compra de C4 vêm de `merchant_shopids.sql` e `merchant_buylists.sql` da revisão C4 acima, disponíveis em `ferramentas/comercio-c4.zip`. Os preços exibidos nas fichas são os da lista de cada mercador. Em Interlude, elas vêm de `buylists.json`. As receitas ligam ingredientes, quantidades, resultado e chance de produção na mesma crônica.
 
 ## Atualização opcional
 
@@ -47,3 +49,12 @@ python ferramentas/atualizar.py --continuar-classic
 ```
 
 Para uma coleta menor, acrescente `--lote 250` ao segundo comando. Ao concluir o lote, a ferramenta reconstrói a biblioteca. Abra novamente a página de cobertura para ver os totais.
+
+Se atualizar as tabelas de C4 ou Interlude, regenere os filtros e os detalhes a partir dos arquivos locais.
+
+```powershell
+python ferramentas/taxonomia.py
+python ferramentas/gerar_detalhes.py
+```
+
+As correspondências entre itens e imagens e as instruções para reconstruir os atlas estão em [Origem dos ícones](acervo/ORIGEM-DOS-ICONES.md).

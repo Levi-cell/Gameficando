@@ -35,7 +35,7 @@ def escrever_cobertura(pasta, cobertura):
                 "A leitura dessas referências é uma etapa adicional, contabilizada à parte.")
     html = f'''<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cobertura do acervo · Prelude Codex</title>
+<title>Cobertura do acervo · Biblioteca de Aden</title>
 <style>*{{box-sizing:border-box}}html{{color-scheme:dark}}body{{background:#101713;color:#e9eee6;font:1rem/1.6 system-ui,sans-serif;margin:0}}main{{max-width:66rem;margin:auto;padding:36px clamp(16px,4vw,50px) 80px}}h1,h2{{font-family:Georgia,serif;line-height:1.15}}h1{{font-size:clamp(2.5rem,6vw,4.25rem);margin:1.1em 0 .4em}}h2{{margin:2em 0 .5em}}p{{max-width:75ch}}a{{color:#e8ce8f}}table{{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}}th,td{{padding:10px 12px;text-align:left;border-bottom:1px solid #39443b}}thead{{background:#27342b}}.tabela{{overflow-x:auto;margin:1em 0}}.nota{{background:#1b261f;border-left:3px solid #d0b376;padding:14px 18px}}li{{margin:.5em 0}}small{{color:#b5c0b6}}</style></head><body><main>
 <a href="../index.html">← Voltar à biblioteca</a>
 <h1>Cobertura do acervo</h1><p>Escolha a edição em que joga. Um mesmo monstro pode ter atributos, posição e recompensas diferentes em cada servidor.</p>

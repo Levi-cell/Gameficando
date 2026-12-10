@@ -81,7 +81,7 @@ def load_files(cache):
         target=cache/name
         if not target.is_file():
             req=Request("https://raw.githubusercontent.com/cuteshaun/lineage2-api/"+REV+"/"+path,
-                        headers={"User-Agent":"Prelude-Codex/1.0"})
+                        headers={"User-Agent":"BibliotecaDeAden/1.0"})
             with urlopen(req,timeout=60) as res: raw=res.read()
             if name.endswith(".json"): json.loads(raw)
             part=target.with_suffix(".part")
