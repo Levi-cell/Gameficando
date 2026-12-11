@@ -7,7 +7,8 @@ Abra **index.html** no Chrome, Edge ou Firefox. A consulta usa os arquivos desta
 1. Escolha **C4 · Scions of Destiny** ou **C6 · Interlude** no alto da biblioteca. A busca, as fichas e as relações de drop seguem a crônica selecionada.
 2. Abra **Items → Weapons → Swords** e selecione o ícone ou o nome de **Short Sword**. A ficha mostra os atributos da espada e os mercadores catalogados na crônica. Copie o endereço para compartilhar a lista filtrada ou a ficha.
 3. Para encontrar um material, busque **Steel** e consulte **Drop / Spoil**. Abra **Turek Orc Footman** e selecione **Spawn Points** para ver os pontos de aparição da crônica no mapa. **World map** mostra o mundo inteiro. **Fit spawns** volta à área do monstro. O botão de voltar do navegador recupera a consulta.
-4. Em **Hunting Journal**, crie uma meta, como juntar 20 unidades de Steel. Depois de uma caçada, registre o que conseguiu. O progresso permanece no mesmo navegador e dispositivo. O jogador informa a quantidade manualmente.
+4. Em **Quests**, escolha uma raça e, se quiser, uma classe. **Starting class** consulta os requisitos de entrada. **Transfer to this class** mostra missões no caminho para a profissão escolhida. Use **Clear filters** para voltar à lista de quests da crônica.
+5. Em **Hunting Journal**, crie uma meta, como juntar 20 unidades de Steel. Depois de uma caçada, registre o que conseguiu. O progresso permanece no mesmo navegador e dispositivo. O jogador informa a quantidade manualmente.
 
 O diário é a parte gamificada: o jogador transforma uma consulta em uma meta concreta e pode voltar depois para acompanhar seu progresso. A wiki de classes continua disponível para leitura.
 

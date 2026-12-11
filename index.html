@@ -17,7 +17,11 @@
   <script src="data/world-map.js?v=3" defer></script>
   <script src="data/boss-spawns-c4.js?v=3" defer></script>
   <script src="assets/spawn-map.js?v=3" defer></script>
-  <script src="biblioteca.js?v=3" defer></script>
+  <link rel="stylesheet" href="assets/quest-filters.css?v=4">
+  <script src="data/quest-eligibility-c4.js?v=4" defer></script>
+  <script src="data/quest-eligibility-interlude.js?v=4" defer></script>
+  <script src="assets/quest-filters.js?v=4" defer></script>
+  <script src="biblioteca.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip" href="#conteudo">Skip to content</a>
@@ -54,10 +58,11 @@
             <div class="subtype-picker" id="subtypes" hidden><label for="subtype">Subcategory</label><select id="subtype"></select></div>
             <div class="subtype-picker" id="skill-classes" hidden><label for="skill-class">Class</label><select id="skill-class"></select></div>
           </section>
+          <div id="quest-eligibility" class="facet-panel" hidden></div>
           <div class="filters" aria-label="Catalog filters">
-            <div class="method" id="grade-field" hidden><label for="grade">Grade</label><select id="grade"><option value="">All</option><option value="none">No Grade</option><option value="d">D</option><option value="c">C</option><option value="b">B</option><option value="a">A</option><option value="s">S</option></select></div>
+            <div class="method" id="grade-field" hidden><label for="grade">Grade</label><select id="grade"><option value="" disabled hidden selected>Choose grade</option><option value="none">No Grade</option><option value="d">D</option><option value="c">C</option><option value="b">B</option><option value="a">A</option><option value="s">S</option></select></div>
             <div class="range" id="level-fields"><label for="minlevel">Level</label><input type="number" min="0" max="999" placeholder="Min." id="minlevel" aria-label="Minimum level"><span aria-hidden="true">–</span><input type="number" min="0" max="999" placeholder="Max." id="maxlevel" aria-label="Maximum level"></div>
-            <div class="method" id="method-field"><label for="method">Acquisition</label><select id="method"><option value="">All</option><option value="drop">Drop</option><option value="spoil">Spoil</option></select></div>
+            <div class="method" id="method-field"><label for="method">Acquisition</label><select id="method"><option value="" disabled hidden selected>Choose method</option><option value="drop">Drop</option><option value="spoil">Spoil</option></select></div>
             <button class="chip" type="button" id="group-filter" hidden></button>
             <a class="subtle" id="clear" href="?" data-route hidden>Clear filters</a>
           </div>

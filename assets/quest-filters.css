@@ -1,0 +1,11 @@
+#quest-eligibility { margin-top: .75rem; }
+.quest-filter-fields { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem; margin-top: .7rem; }
+.quest-filter-class, .quest-shared { display: inline-flex; align-items: center; gap: .55rem; }
+.quest-filter-class select { max-width: 100%; }
+.quest-shared { color: var(--muted); cursor: pointer; }
+.quest-shared input { accent-color: #e2c18a; width: 1rem; height: 1rem; }
+.quest-filter-fields .quest-modes { margin: 0; }
+@media (max-width: 600px) {
+  .quest-filter-fields { align-items: flex-start; }
+  .quest-shared { align-items: baseline; }
+}

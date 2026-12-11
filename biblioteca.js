@@ -4,7 +4,7 @@
   const data = window.PRELUDE_DATA || {};
   const $ = (id) => document.getElementById(id);
   const kinds = {
-    all: ['All', 'All'], item: ['Items', 'Item'],
+    item: ['Items', 'Item'],
     npc: ['NPCs and Monsters', 'NPC / Monster'], skill: ['Skills', 'Skill'],
     quest: ['Quests', 'Quest'], class: ['Classes', 'Class']
   };
@@ -94,7 +94,7 @@
     clearTimeout(noticeTimer);$('notice').textContent=txt;
     noticeTimer=setTimeout(()=>{$('notice').textContent='';},3800);
   }
-  let version=editionIds[0], category='all', family='', subtype='', subgroup='', skillClass='', gradeFilter='', page=1;
+  let version=editionIds[0], category='item', family='', subtype='', subgroup='', skillClass='', gradeFilter='', page=1;
   let active=null, screen='catalogo', visibleRecords=[], routeTicket=0, tab='overview';
   const legacyTabs={
     geral:'overview', fontes:'overview', aparicoes:'spawn-points', habilidades:'skills',
@@ -112,8 +112,12 @@
     for(const [k,v] of Object.entries(values)) if(k!=='cronica' && v!=='' && v!=null)u.searchParams.set(k,v);
     return u.href;
   }
+  function questSelection() {
+    return category==='quest' && !archiveMode ? window.AdenQuestFilters.selection(version,params()) : null;
+  }
   function filters() {
-    return {tipo:category,categoria:family,subtipo:subtype,grupo:subgroup,classe:skillClass,grau:gradeFilter,q:$('query').value.trim(),min:$('minlevel').value,max:$('maxlevel').value,method:$('method').value,p:page>1?page:''};
+    const questState=questSelection();
+    return {...(questState ? window.AdenQuestFilters.route(questState) : {}),tipo:category,categoria:family,subtipo:subtype,grupo:subgroup,classe:skillClass,grau:gradeFilter,q:$('query').value.trim(),min:$('minlevel').value,max:$('maxlevel').value,method:$('method').value,p:page>1?page:''};
   }
   const listURL=(updates={})=>url({...filters(),...updates});
   function recordURL(v,kind,id,extras={}) {return url({cronica:v,ficha:kind,id,...extras});}
@@ -195,7 +199,7 @@
   }
   function editionTax(){return taxonomy.editions?.[version] || {};}
   const membership=(r)=>editionTax()[r.kind]?.[r.id] || [];
-  function families(){return archiveMode?[]:(taxonomy.menus?.[category==='all'?'item':category] || []);}
+  function families(){return archiveMode?[]:(taxonomy.menus?.[category] || []);}
   const familyName=()=>families().find(f=>f.id===family);
   const hasGrades=(kind,group)=>!archiveMode && kind==='item' && ['','armas','armaduras','joias'].includes(group);
   function selected(a,isCurrent){
@@ -216,6 +220,22 @@
     if(!countCache.has(name))countCache.set(name,familyCounts());
     return countCache.get(name);
   }
+  function selectionPrompt(label) {
+    const option=new Option(label,'',true,true);
+    option.disabled=true;
+    option.hidden=true;
+    return option;
+  }
+  function scopedSearch() {
+    const p=params();
+    return Boolean(family || subgroup || gradeFilter || $('minlevel').value || $('maxlevel').value ||
+      $('method').value || category==='quest' && (p.has('race') || p.has('class')) ||
+      category!=='search' && p.has('tipo') && p.has('q'));
+  }
+  function searchURL() {
+    const q=$('query').value.trim();
+    return scopedSearch()?listURL({q,p:''}):url({q});
+  }
   function renderControls() {
     const types=$('types');types.replaceChildren();
     for(const [id,k] of Object.entries(kinds)) {
@@ -224,15 +244,18 @@
     const options=families(), counts=countsForCategory(), chosen=familyName();
     const familiesEl=$('families');familiesEl.replaceChildren();
     $('facets').hidden=!options.length;
-    $('family-label').textContent=category==='all'?'Browse items':'Category';
-    if(options.length){
-      if(category!=='all')familiesEl.append(selected(localLink('All',listURL({categoria:'',subtipo:'',classe:'',grupo:'',p:''}),'family'),!family));
-      for(const f of options)familiesEl.append(selected(localLink(f.name,listURL({tipo:category==='all'?'item':category,categoria:f.id,subtipo:'',classe:'',grau:hasGrades('item',f.id)?gradeFilter:'',grupo:'',p:''}),'family'),family===f.id));
+    for(const f of options){
+      const active=family===f.id;
+      const nextFamily=active?'':f.id;
+      const next=listURL({categoria:nextFamily,subtipo:'',classe:'',grau:hasGrades(category,nextFamily)?gradeFilter:'',grupo:'',p:''});
+      const link=selected(localLink(f.name,next,'family'),active);
+      if(active)link.title='Clear category filter';
+      familiesEl.append(link);
     }
     const select=$('subtype');select.replaceChildren();const children=chosen?.children || [];
     $('subtypes').hidden=!children.length;
     if(children.length) {
-      select.append(new Option('All in '+chosen.name,''));
+      select.append(selectionPrompt('Choose subcategory'));
       for(const c of children){
         const n=counts.get(family+'/'+c.id) || 0;
         select.append(new Option(c.name+' ('+format.format(n)+')',c.id));
@@ -242,28 +265,31 @@
     const withClasses=category==='skill' && family==='racas' && Boolean(subtype);
     $('skill-classes').hidden=!withClasses;
     if(withClasses){
-      const select=$('skill-class');select.replaceChildren(new Option('All classes',''));
+      const select=$('skill-class');select.replaceChildren(selectionPrompt('Choose class'));
       for(const record of byVersion.get(version) || [])if(record.kind==='class' && membership(record).includes('racas/'+subtype))select.append(new Option(displayName(record),record.id));
       select.value=skillClass;
     }
     $('grade-field').hidden=!hasGrades(category,family);$('grade').value=gradeFilter;
     $('level-fields').hidden=['item','class'].includes(category);
-    $('method-field').hidden=!['all','item','npc'].includes(category);
+    $('method-field').hidden=!['search','item','npc'].includes(category);
     $('group-filter').hidden=!subgroup;$('group-filter').textContent=subgroup+' ×';
-    $('clear').hidden=!($('query').value || $('minlevel').value || $('maxlevel').value || $('method').value || gradeFilter || family || subgroup);
-    $('clear').href=url({tipo:category});
-    $('query').placeholder=category==='all'?'Search for an item, monster or class…':'Search '+kinds[category][0].toLocaleLowerCase('en-US')+'…';
+    $('clear').hidden=!($('query').value || $('minlevel').value || $('maxlevel').value || $('method').value || gradeFilter || family || subgroup || category==='quest' && (params().has('race') || params().has('class')));
+    $('clear').href=url({tipo:category==='search'?'item':category});
+    $('query').placeholder=scopedSearch() && kinds[category]?'Search '+kinds[category][0].toLowerCase()+'…':'Search the catalog by name or ID…';
   }
   function updateFilters() {
     const {q,min,max,method}=filters();
+    const questState=questSelection();
+    const questRank=r=>window.AdenQuestFilters.rank(version,r.id,questState);
     const words=normalize(q).split(/\s+/).filter(Boolean);
     const minNum=min==='' ? -Infinity : Number(min),maxNum=max==='' ? Infinity : Number(max);
     const members=subgroup && groupMembers.get(key(version,category,subgroup));
     const path=family+(subtype?'/'+subtype:'');
     visibleRecords=(byVersion.get(version)||[]).filter(r=>{
-      if(category!=='all' && r.kind!==category)return false;
+      if(category!=='search' && r.kind!==category)return false;
       if(gradeFilter && editionTax().grades?.[r.id]!==gradeFilter)return false;
       if(subgroup && !members?.has(r))return false;
+      if(questState && !Number.isFinite(questRank(r)))return false;
       if(skillClass && !(r.links || []).some(ref=>ref.kind==='class' && String(ref.id)===skillClass))return false;
       if(family && !membership(r).some(p=>p===path || (!subtype && p.startsWith(path+'/'))))return false;
       if(words.length && !words.every(word=>searchText.get(r).includes(word)))return false;
@@ -274,12 +300,15 @@
       }
       return !method || linksFor(r).some(l=>normalize(l.method)===method);
     });
+    if(questState?.race)visibleRecords.sort((a,b)=>questRank(a)-questRank(b));
     if(q){
       const needle=normalize(q);
       const rank=r=>String(r.id)===needle || normalize(displayName(r))===needle ? 0 : normalize(displayName(r)).startsWith(needle)?1:2;
       visibleRecords.sort((a,b)=>rank(a)-rank(b));
     }
-    renderControls();renderList();
+    renderControls();
+    window.AdenQuestFilters.render($('quest-eligibility'),version,questState,listURL,href=>navigate(href,{how:''}),localLink);
+    renderList();
   }
   function empty(title,txt) {
     const box=tag('div','empty');box.append(tag('h3','',title),tag('p','',txt));return box;
@@ -302,11 +331,13 @@
     if(!count){
       const absent=family && !(countsForCategory().get(family+(subtype?'/'+subtype:''))>0);
       const box=empty(absent?'No records in this chronicle':'No results',absent?'The catalog for '+label(version)+' has no records in this category.':'Try another name or adjust your filters.');
-      box.append(localLink('Back to '+kinds[category][0],url({tipo:category}),'side-link'));out.append(box);
+      box.append(localLink('Back to '+(kinds[category]?.[0] || 'catalog'),url({tipo:category==='search'?'item':category}),'side-link'));out.append(box);
     }
+    const questState=questSelection();
     for(const r of visibleRecords.slice(start,start+limit)){
       const row=localLink('',recordURL(version,r.kind,r.id),'record-row');
       const center=tag('span','record-main');const meta=[kinds[r.kind][1]];
+      if(r.kind==='quest' && questState?.race)meta[0]=window.AdenQuestFilters.resultLabel(version,r.id,questState);
       if(r.level!=null && r.level!=='')meta.push('Level '+r.level);
       if(r.region)meta.push(r.region);
       const branch=membership(r)[0];
@@ -401,6 +432,8 @@
     if(r.level!=null && r.level!=='')values.Nível=r.level;
     if(r.region)values.Região=r.region;
     Object.assign(values,r.facts || {});
+    // For quests the dedicated section uses the starting requirements of this chronicle.
+    if(r.kind==='quest' && !archiveMode)delete values['Raças'];
     const dl=tag('dl','facts');
     for(const [k,v] of Object.entries(values))if(v!=null && v!=='')dl.append(tag('dt','',text(k)),tag('dd','',factsText(v)));
     return dl;
@@ -434,7 +467,7 @@
   }
   function breadcrumbs(r,target) {
     const nav=$('breadcrumbs');nav.replaceChildren();
-    nav.append(localLink('Catalog',url({tipo:'all'}),'crumb'));
+    nav.append(localLink('Catalog',url({tipo:'item'}),'crumb'));
     nav.append(localLink(kinds[r.kind][0],url({tipo:r.kind}),'crumb'));
     const paths=membership(r);
     let path=paths.find(p=>p.includes('/')) || paths[0];
@@ -473,7 +506,7 @@
     const trade=recordLinks.filter(ref=>ref.section==='trade');
     const craft=recordLinks.filter(ref=>ref.section==='craft');
     const skills=recordLinks.filter(ref=>ref.kind==='skill' && !['trade','craft'].includes(ref.section));
-    const other=recordLinks.filter(ref=>ref.kind!=='skill' && !['trade','craft'].includes(ref.section));
+    const other=recordLinks.filter(ref=>ref.kind!=='skill' && !(r.kind==='quest' && !archiveMode && ref.kind==='class') && !['trade','craft'].includes(ref.section));
     const sets=r.kind==='item'?editionTax().sets?.[r.id] || []:[];
     const tabs=[['overview','Overview']];
     if(['npc','item'].includes(r.kind))tabs.push(['drop','Drop / Spoil']);
@@ -497,6 +530,11 @@
     if(tab==='overview'){
       const panel=section(level?'Base skill parameters':'Parameters');const table=facts(r);panel.append(table.children.length?table:tag('p','statusline','No parameters are recorded for this entry in this chronicle.'));
       details.append(panel);
+      if(r.kind==='class' && !archiveMode)panel.append(localLink('Browse quests for this class →',url({tipo:'quest',class:r.id}),'side-link'));
+      if(r.kind==='quest') {
+        const requirements=window.AdenQuestFilters.details(version,r.id,id=>localLink(displayName(index.get(key(version,'class',id))),recordURL(version,'class',id),'crumb'));
+        if(requirements)details.append(requirements);
+      }
     }else details.append(views[tab]());
     if(r.kind==='item'){
       const card=tag('section','journal-card');card.append(tag('span','journal-icon'),tag('h2','','Hunting Journal'),goalForm(r,params().get('alvo')));aside.append(card);
@@ -584,6 +622,7 @@
         if(typeof q.repeatable==='boolean')facts['Repetível']=q.repeatable?'Sim':'Não';
       }
       buildIndex(part,id);
+      window.AdenQuestFilters.prepare(id,part.records,taxonomy.editions?.[id] || {});
       loadedVersion=id;loadStatus='ready';return true;
     }catch{
       if(ticket===loadTicket)loadStatus='error';
@@ -619,7 +658,9 @@
     const ticket=++routeTicket,p=readRoute();
     const v=p.get('cronica') || p.get('v');version=versions.has(v)?v:editionIds[0];
     $('version').value=version;$('version').title=label(version);$('hero-edition').textContent=label(version);
-    const k=p.get('tipo');category=Object.hasOwn(kinds,k)?k:'all';
+    const k=p.get('tipo');
+    const globalQuery=(!k || k==='all' || k==='search') && Boolean(p.get('q')?.trim());
+    category=Object.hasOwn(kinds,k)?k:globalQuery?'search':'item';
     family=p.get('categoria') || '';subtype=p.get('subtipo') || '';subgroup=p.get('grupo') || '';
     skillClass=category==='skill' && family==='racas' && subtype?p.get('classe') || '':'';
     gradeFilter=hasGrades(category,family) && ['none','d','c','b','a','s'].includes(p.get('grau'))?p.get('grau'):'';
@@ -630,17 +671,18 @@
     const requestedTab=p.get('aba');
     tab=Object.hasOwn(legacyTabs,requestedTab)?legacyTabs[requestedTab]:requestedTab || 'overview';
     active=null;
-    if(Object.hasOwn(legacyTabs,requestedTab) || p.get('tela')==='guia'){
+    if(k==='all' || Object.hasOwn(legacyTabs,requestedTab) || p.get('tela')==='guia'){
       if(tab==='overview')p.delete('aba');
       else if(requestedTab)p.set('aba',tab);
       if(p.get('tela')==='guia')p.delete('tela');
+      if(k==='all'){if(globalQuery)p.delete('tipo');else p.set('tipo','item');}
       const canonical=new URL(location.href);
       if(location.hash.includes('='))canonical.hash=p.toString();
       else canonical.search=p.toString();
       try{history.replaceState(history.state,'',canonical.href);}catch{}
     }
     setScreen(name);
-    $('home').href=url({});$('nav-atlas').href=listReturn() || url({tipo:'all'});
+    $('home').href=url({});$('nav-atlas').href=listReturn() || url({tipo:'item'});
     $('back-catalog').href=$('nav-atlas').href;
     $('nav-journal').href=$('open-journal').href=url({tela:'diario'});
     if(loadedVersion!==version){
@@ -661,14 +703,14 @@
     if(name==='catalogo'){
       updateFilters();showTrail();
       const f=familyName(),sub=f?.children?.find(c=>c.id===subtype);
-      document.title=[sub?.name || f?.name || kinds[category][0],label(version),'Aden Library'].join(' · ');
+      document.title=[sub?.name || f?.name || kinds[category]?.[0] || 'Search results',label(version),'Aden Library'].join(' · ');
     }else if(name==='ficha'){
       active=index.get(key(version,p.get('ficha'),p.get('id')));
       if(active){renderDetails(active);recordVisit(active);}
       else{
         $('breadcrumbs').replaceChildren();
         const box=empty('Entry not found','This ID does not appear in this chronicle.');box.firstChild.id='detail-name';
-        box.append(localLink('Browse the catalog',url({tipo:'all'}),'side-link'));$('detail-body').replaceChildren(box);document.title='Entry not found · Aden Library';
+        box.append(localLink('Browse the catalog',url({tipo:'item'}),'side-link'));$('detail-body').replaceChildren(box);document.title='Entry not found · Aden Library';
       }
     }
     else document.title='Hunting Journal · Aden Library';
@@ -720,13 +762,13 @@
   $('grade').addEventListener('change',e=>navigate(listURL({grau:e.target.value,p:''}),{how:''}));
   $('group-filter').addEventListener('click',()=>navigate(listURL({grupo:'',p:''}),{how:'list'}));
   const changeInput=()=>navigate(listURL({p:''}),{replace:true,how:''});
-  $('query').addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(changeInput,170);});
+  $('query').addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>navigate(searchURL(),{replace:true,how:''}),170);});
   for(const id of ['minlevel','maxlevel'])$(id).addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(changeInput,170);});
   $('method').addEventListener('change',()=>navigate(listURL({p:''}),{how:''}));
-  $('search-form').addEventListener('submit',e=>{e.preventDefault();navigate(listURL({p:''}),{how:'list'});});
+  $('search-form').addEventListener('submit',e=>{e.preventDefault();navigate(searchURL(),{how:'list'});});
   window.addEventListener('popstate',event=>{clearTimeout(timer);fromLocation('restore',event.state?.adenY);});
   window.addEventListener('hashchange',()=>{if(location.hash.includes('='))fromLocation();});
   const initial=readRoute();
-  const filteredList=!initial.has('ficha') && !initial.has('tela') && ['categoria','subtipo','q','p','grupo'].some(key=>initial.has(key));
+  const filteredList=!initial.has('ficha') && !initial.has('tela') && ['categoria','subtipo','q','p','grupo','race','class'].some(key=>initial.has(key));
   fromLocation(filteredList?'list':'');
 })();
