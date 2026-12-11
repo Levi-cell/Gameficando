@@ -1,29 +1,34 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#111a17">
-  <meta name="description" content="Explore os itens, monstros, classes, habilidades e quests de Lineage II C4 e Interlude. Consulte drops, spoil e locais de caça.">
-  <title>Biblioteca de Aden · Lineage II</title>
-  <link rel="stylesheet" href="biblioteca.css?v=2">
+  <meta name="description" content="Explore items, monsters, classes, skills and quests in Lineage II C4 and Interlude. Find drops, spoil and spawn points.">
+  <title>Aden Library · Lineage II</title>
+  <link rel="stylesheet" href="biblioteca.css?v=3">
+  <link rel="stylesheet" href="assets/spawn-map.css?v=3">
   <script src="data/catalog.js" defer></script>
   <script src="data/taxonomia.js" defer></script>
   <script src="data/icones.js?v=2" defer></script>
-  <script src="data/detalhes.js?v=2" defer></script>
-  <script src="biblioteca.js?v=2" defer></script>
+  <script src="data/detalhes.js?v=3" defer></script>
+  <script src="data/english.js?v=3" defer></script>
+  <script src="data/world-map.js?v=3" defer></script>
+  <script src="data/boss-spawns-c4.js?v=3" defer></script>
+  <script src="assets/spawn-map.js?v=3" defer></script>
+  <script src="biblioteca.js?v=3" defer></script>
 </head>
 <body>
-  <a class="skip" href="#conteudo">Ir ao conteúdo</a>
+  <a class="skip" href="#conteudo">Skip to content</a>
   <header class="sitehead"><div class="headinner">
-    <a class="brand" href="?" id="home" data-route><span class="sigil" aria-hidden="true"><i></i></span><span><strong>Biblioteca de Aden</strong><small>Lineage II</small></span></a>
-    <nav class="primary" aria-label="Navegação principal">
-      <a id="nav-atlas" class="navitem" href="?tipo=item" data-route>Explorar</a>
-      <a id="nav-journal" class="navitem" href="?tela=diario" data-route>Diário de caça <span class="count" id="nav-count" hidden></span></a>
-      <a id="nav-guide" class="navitem" href="?tela=guia" data-route>Fontes</a>
+    <a class="brand" href="?" id="home" data-route><span class="sigil" aria-hidden="true"><i></i></span><span><strong>Aden Library</strong><small>Lineage II</small></span></a>
+    <nav class="primary" aria-label="Main navigation">
+      <a id="nav-atlas" class="navitem" href="?tipo=item" data-route>Explore</a>
+      <a id="nav-journal" class="navitem" href="?tela=diario" data-route>Hunting Journal <span class="count" id="nav-count" hidden></span></a>
+
     </nav>
-    <label class="version"><span>Crônica</span><select id="version" aria-label="Crônica ou edição de referência"></select></label>
+    <label class="version"><span>Chronicle</span><select id="version" aria-label="Select a chronicle"></select></label>
   </div></header>
   <main id="conteudo" tabindex="-1">
     <div id="explore">
@@ -31,59 +36,54 @@
         <div class="hero-visual" aria-hidden="true"></div><div class="hero-fade" aria-hidden="true"></div>
         <div class="hero-inner">
           <div class="hero-edition"><span class="gold-rule"></span><span id="hero-edition">Lineage II</span></div>
-          <h1 id="hero-title">Biblioteca de <em>Aden</em></h1>
-          <p>Descubra quem dropa cada item e planeje sua próxima caça.</p>
+          <h1 id="hero-title">Aden <em>Library</em></h1>
+          <p>Find out which monsters drop an item and plan your next hunt.</p>
           <form class="searchbar" id="search-form" role="search">
-            <span class="lens" aria-hidden="true"></span><label class="sr" for="query">Buscar no catálogo</label><input id="query" type="search" placeholder="Buscar por nome ou ID…" autocomplete="off">
-            <button type="submit" aria-label="Pesquisar no catálogo">→</button>
+            <span class="lens" aria-hidden="true"></span><label class="sr" for="query">Search the catalog</label><input id="query" type="search" placeholder="Search by name or ID…" autocomplete="off">
+            <button type="submit" aria-label="Search the catalog">→</button>
           </form>
         </div>
       </section>
       <div class="content">
         <section aria-labelledby="catalogo" class="catalog">
-          <div class="section-title"><h2 id="catalogo" tabindex="-1">Catálogo</h2><span class="ornament" aria-hidden="true"></span></div>
-          <nav class="types" id="types" aria-label="Tipos de registro"></nav>
-          <section id="facets" class="facet-panel" aria-label="Categorias do catálogo">
-            <div class="facet-title"><span class="diamond" aria-hidden="true"></span><h3 id="family-label">Categoria</h3></div>
+          <div class="section-title"><h2 id="catalogo" tabindex="-1">Catalog</h2><span class="ornament" aria-hidden="true"></span></div>
+          <nav class="types" id="types" aria-label="Record types"></nav>
+          <section id="facets" class="facet-panel" aria-label="Catalog categories">
+            <div class="facet-title"><span class="diamond" aria-hidden="true"></span><h3 id="family-label">Category</h3></div>
             <nav id="families" class="family-links" aria-labelledby="family-label"></nav>
-            <div class="subtype-picker" id="subtypes" hidden><label for="subtype">Subcategoria</label><select id="subtype"></select></div>
-            <div class="subtype-picker" id="skill-classes" hidden><label for="skill-class">Classe</label><select id="skill-class"></select></div>
+            <div class="subtype-picker" id="subtypes" hidden><label for="subtype">Subcategory</label><select id="subtype"></select></div>
+            <div class="subtype-picker" id="skill-classes" hidden><label for="skill-class">Class</label><select id="skill-class"></select></div>
           </section>
-          <div class="filters" aria-label="Filtros de consulta">
-            <div class="method" id="grade-field" hidden><label for="grade">Grau</label><select id="grade"><option value="">Todos</option><option value="none">Sem grau</option><option value="d">D</option><option value="c">C</option><option value="b">B</option><option value="a">A</option><option value="s">S</option></select></div>
-            <div class="range" id="level-fields"><label for="minlevel">Nível</label><input type="number" min="0" max="999" placeholder="Mín." id="minlevel" aria-label="Nível mínimo"><span aria-hidden="true">–</span><input type="number" min="0" max="999" placeholder="Máx." id="maxlevel" aria-label="Nível máximo"></div>
-            <div class="method" id="method-field"><label for="method">Obtenção</label><select id="method"><option value="">Todas</option><option value="drop">Drop</option><option value="spoil">Spoil</option></select></div>
+          <div class="filters" aria-label="Catalog filters">
+            <div class="method" id="grade-field" hidden><label for="grade">Grade</label><select id="grade"><option value="">All</option><option value="none">No Grade</option><option value="d">D</option><option value="c">C</option><option value="b">B</option><option value="a">A</option><option value="s">S</option></select></div>
+            <div class="range" id="level-fields"><label for="minlevel">Level</label><input type="number" min="0" max="999" placeholder="Min." id="minlevel" aria-label="Minimum level"><span aria-hidden="true">–</span><input type="number" min="0" max="999" placeholder="Max." id="maxlevel" aria-label="Maximum level"></div>
+            <div class="method" id="method-field"><label for="method">Acquisition</label><select id="method"><option value="">All</option><option value="drop">Drop</option><option value="spoil">Spoil</option></select></div>
             <button class="chip" type="button" id="group-filter" hidden></button>
-            <a class="subtle" id="clear" href="?" data-route hidden>Limpar filtros</a>
+            <a class="subtle" id="clear" href="?" data-route hidden>Clear filters</a>
           </div>
           <div class="result-intro"><span id="total" aria-live="polite"></span><span id="current-range"></span></div>
-          <div id="results"></div><nav class="pager" id="pager" aria-label="Páginas do catálogo"></nav>
+          <div id="results"></div><nav class="pager" id="pager" aria-label="Catalog pages"></nav>
         </section>
         <aside class="side">
-          <section class="journal-card"><span class="journal-icon" aria-hidden="true"></span><h2>Diário de caça</h2><div id="journal-summary"></div><a class="side-link" id="open-journal" href="?tela=diario" data-route>Abrir diário <span aria-hidden="true">↗</span></a></section>
-          <section class="navigation-card trail-card" id="trail" hidden><h3>Trilha de exploração</h3><p id="trail-count"></p><div id="trail-links"></div></section>
-          <section class="navigation-card" id="resources"><h3>Fontes e acervo</h3><a id="open-guide" href="?tela=guia" data-route>Consultar cobertura e arquivos ↗</a></section>
+          <section class="journal-card"><span class="journal-icon" aria-hidden="true"></span><h2>Hunting Journal</h2><div id="journal-summary"></div><a class="side-link" id="open-journal" href="?tela=diario" data-route>Open journal <span aria-hidden="true">↗</span></a></section>
+          <section class="navigation-card trail-card" id="trail" hidden><h3>Recently viewed</h3><p id="trail-count"></p><div id="trail-links"></div></section>
+
         </aside>
       </div>
     </div>
     <article class="record-page" id="detail" hidden aria-labelledby="detail-name">
-      <nav id="breadcrumbs" class="breadcrumbs" aria-label="Caminho da ficha"></nav>
+      <nav id="breadcrumbs" class="breadcrumbs" aria-label="Breadcrumbs"></nav>
       <div id="detail-body"></div>
     </article>
     <section class="journal-page" id="journal" hidden aria-labelledby="journal-title">
-      <div class="hero-edition"><span class="gold-rule"></span><span>Meu progresso</span></div><h1 id="journal-title" tabindex="-1">Diário de <em>caça</em></h1>
-      <p class="intro">Suas metas e quantidades ficam salvas neste navegador. Registre os itens que conseguiu no jogo.</p>
-      <div id="storage-warning" role="status" hidden>Este navegador bloqueou o armazenamento local. As alterações valem apenas nesta sessão.</div>
-      <div id="journal-list"></div><a id="back-catalog" class="outline-button" href="?" data-route>← Voltar ao catálogo</a>
-    </section>
-    <section id="guide" class="journal-page" hidden aria-labelledby="guide-title">
-      <div class="hero-edition"><span class="gold-rule"></span><span id="guide-edition"></span></div><h1 id="guide-title" tabindex="-1">Fontes e <em>acervo</em></h1>
-      <div class="archive-links"><a href="index.html?acervo=classic" id="other-catalog">Consultar arquivo Classic ↗</a><a href="acervo/cobertura.html">Cobertura por edição ↗</a><a href="acervo/ORIGEM-DOS-ICONES.md">Origem dos ícones ↗</a><a href="acervo/catalogos-por-edicao.zip" download>Baixar dados em JSON ↓</a></div>
-      <div id="resource-links"></div>
+      <div class="hero-edition"><span class="gold-rule"></span><span>My progress</span></div><h1 id="journal-title" tabindex="-1">Hunting <em>Journal</em></h1>
+      <p class="intro">Track the items you collect in game. Your goals and progress are saved in this browser.</p>
+      <div id="storage-warning" role="status" hidden>This browser blocked local storage. Your progress will last for this session only.</div>
+      <div id="journal-list"></div><a id="back-catalog" class="outline-button" href="?" data-route>← Back to catalog</a>
     </section>
   </main>
-  <footer><span>Biblioteca de Aden</span><span>Lineage II · C4 e Interlude</span></footer>
+  <footer><span>Aden Library</span><span>Lineage II · C4 and Interlude</span></footer>
   <div id="notice" class="toast" role="status"></div>
-  <noscript>Ative o JavaScript para pesquisar o catálogo e usar o diário de caça.</noscript>
+  <noscript>Enable JavaScript to search the catalog and use the hunting journal.</noscript>
 </body>
 </html>

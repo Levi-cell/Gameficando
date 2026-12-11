@@ -1,13 +1,13 @@
-# Biblioteca de Aden
+# Aden Library
 
 Abra **index.html** no Chrome, Edge ou Firefox. A consulta usa os arquivos desta pasta e funciona offline. Para mover o site para outro computador, copie a pasta inteira.
 
 ## Usar como jogador
 
-1. Escolha **C4 · Scions of Destiny** ou **C6 · Interlude** no alto da biblioteca. A busca, as fichas e as relações de drop seguem a crônica selecionada. O **Guia da fonte** dá acesso separado ao arquivo histórico de Talking Island e Dion.
-2. Abra **Itens → Armas → Espadas** e selecione o ícone ou o nome de **Short Sword**. A ficha mostra os atributos da espada e os mercadores catalogados na crônica. Copie o endereço para compartilhar a lista filtrada ou a ficha.
-3. Para encontrar um material, busque **Steel** e consulte **Drop / Spoil**. Abra **Turek Orc Footman** para conferir o saque e as coordenadas daquela edição. O botão de voltar do navegador recupera a consulta.
-4. No diário, crie uma meta, como juntar 20 unidades de Steel. Depois de uma caçada, registre o que conseguiu. O progresso permanece no mesmo navegador e dispositivo. O jogador informa a quantidade manualmente.
+1. Escolha **C4 · Scions of Destiny** ou **C6 · Interlude** no alto da biblioteca. A busca, as fichas e as relações de drop seguem a crônica selecionada.
+2. Abra **Items → Weapons → Swords** e selecione o ícone ou o nome de **Short Sword**. A ficha mostra os atributos da espada e os mercadores catalogados na crônica. Copie o endereço para compartilhar a lista filtrada ou a ficha.
+3. Para encontrar um material, busque **Steel** e consulte **Drop / Spoil**. Abra **Turek Orc Footman** e selecione **Spawn Points** para ver os pontos de aparição da crônica no mapa. **World map** mostra o mundo inteiro. **Fit spawns** volta à área do monstro. O botão de voltar do navegador recupera a consulta.
+4. Em **Hunting Journal**, crie uma meta, como juntar 20 unidades de Steel. Depois de uma caçada, registre o que conseguiu. O progresso permanece no mesmo navegador e dispositivo. O jogador informa a quantidade manualmente.
 
 O diário é a parte gamificada: o jogador transforma uma consulta em uma meta concreta e pode voltar depois para acompanhar seu progresso. A wiki de classes continua disponível para leitura.
 
@@ -16,7 +16,7 @@ O diário é a parte gamificada: o jogador transforma uma consulta em uma meta c
 | Arquivo ou pasta | Para que serve |
 | --- | --- |
 | `index.html`, `biblioteca.js` e `biblioteca.css` | Interface da biblioteca, busca, navegação por endereço e diário. |
-| `assets/` | Ilustração de abertura e ícones do catálogo. |
+| `assets/` | Ilustração de abertura, ícones e mapas de cada crônica. A projeção está documentada em `assets/maps/README.md`. |
 | `data/` | Catálogo em arquivos estáticos. O navegador carrega a edição selecionada. |
 | `acervo/cobertura.html` | Relatório legível com os totais da versão instalada e o andamento da importação Classic. |
 | `acervo/catalogos-por-edicao.zip` | JSON por edição e tipo de registro, relações de drop e spoil, guia de navegação e extratos do L2DB. |

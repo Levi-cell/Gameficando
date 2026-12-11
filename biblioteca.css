@@ -101,18 +101,6 @@ h2{font:normal 32px/1.16 var(--letter);letter-spacing:-1.2px}
 .navigation-card a{display:block;padding-block:5px;text-underline-offset:3px}
 .navigation-card p{color:var(--muted);font-size:13px}
 .navigation-card .side-link{margin-top:9px}
-.guide-body{padding:20px clamp(16px,4vw,29px) 26px}
-.guide-body h2{font-size:30px;margin-bottom:15px}
-.archive-links{display:flex;flex-wrap:wrap;gap:5px 18px;padding-bottom:13px}
-.archive-links a{font-size:13px;color:var(--muted);text-underline-offset:3px}
-.guide-group{border-bottom:1px solid var(--line);padding-block:8px}
-.guide-group summary{cursor:pointer;color:var(--gold-bright);font-weight:600;font-size:15px;padding:6px 0}
-.guide-group>a,.guide-group>.subtle,.guide-group>.tiny-button{display:block;margin:6px 0}
-.guide-group>a{font-size:14px;padding:3px 0;color:var(--muted);text-underline-offset:3px}
-.guide-group>a:hover{color:var(--ink)}
-.guide-subgroup{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:4px 0}
-.guide-subgroup>.subtle{text-align:left}
-.guide-subgroup>.source-link{flex:none;font-size:12px;color:var(--muted)}
 .empty{border:1px dashed #455449;border-radius:4px;padding:25px 20px;color:var(--muted);margin-top:10px;overflow-wrap:anywhere}
 .empty h3{font:normal 22px var(--letter);color:var(--ink);margin-bottom:5px}
 .empty p{font-size:14px}
@@ -148,7 +136,6 @@ footer span:first-child{font:normal 18px var(--letter);color:#dbd5c0}
 .related .anchor{color:var(--gold);text-align:left}
 .related-info{font-size:12px;color:var(--muted);text-align:right}
 .anchor{background:transparent;border:0;color:var(--gold);padding:0;cursor:pointer;text-decoration:none}
-.source-link{display:block;color:var(--muted);text-underline-offset:3px;font-size:13px;margin-block:4px}
 .gold-button{border:1px solid var(--gold);background:var(--gold);color:#1e251d;padding:8px 13px}
 .goal-create{margin-top:18px;display:flex;flex-wrap:wrap;align-items:end;gap:9px}
 .goal-choice{width:100%;max-width:100%}
@@ -226,7 +213,7 @@ footer span:first-child{font:normal 18px var(--letter);color:#dbd5c0}
 .sheet-grid>*{min-width:0}
 .sheet-panel>.detail-section{margin-top:0}
 .sheet-panel .detail-section>h3{font:normal 28px/1.2 var(--letter);letter-spacing:-.7px;margin-bottom:13px}
-.sheet-panel dd,.sheet-panel dt,.sheet-panel .source-link,.related-entry,.related-info,.set-block h4{overflow-wrap:anywhere}
+.sheet-panel dd,.sheet-panel dt,.related-entry,.related-info,.set-block h4{overflow-wrap:anywhere}
 .sheet-aside .journal-card{padding:18px}
 .sheet-aside .goal-create{margin-top:12px}.sheet-aside .goal-choice select{width:100%;min-width:0}
 .sheet-aside .back-list{margin-top:14px}
@@ -236,8 +223,6 @@ footer span:first-child{font:normal 18px var(--letter);color:#dbd5c0}
 .coordinate{display:flex;gap:20px;border-top:1px solid var(--line);padding:8px 1px;color:#d7dfd3;font-variant-numeric:tabular-nums;font-size:14px}
 .batch>.tiny-button{margin-top:12px}
 .set-block{margin:15px 0}.set-block h4{margin:5px 0;font-size:16px}
-.journal-page .archive-links{margin:18px 0}
-.guide-group .batch .source-link{padding-block:6px}
 @media(max-width:850px){.record-page{width:calc(100% - 44px)}.sheet-grid{grid-template-columns:minmax(0,1fr) minmax(185px,26%)}}
 @media(max-width:650px){
   .headinner{grid-template-columns:minmax(0,1fr) auto}.brand strong{font-size:20px}.brand .sigil{width:23px}

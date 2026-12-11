@@ -4,7 +4,7 @@
   const pacotes = new Map();
   const carregamentos = new Map();
   const prontos = new WeakSet();
-  const numero = new Intl.NumberFormat('pt-BR');
+  const numero = new Intl.NumberFormat('en-US');
 
   function carregar(edicao) {
     if (!carregamentos.has(edicao)) {
@@ -67,6 +67,13 @@
       }
       if (registro.kind === 'item') itens.set(Number(registro.id), registro);
       if (registro.kind === 'npc') {
+        const scripted = edicao === 'c4' && !registro.coords?.length && window.AdenBossSpawnsC4?.[registro.id];
+        if (scripted) {
+          registro.coords = scripted.points;
+          (registro.facts ??= {})['Pontos de aparição'] = scripted.points.length;
+          const categories = window.ADEN_TAXONOMY?.editions?.c4?.npc?.[registro.id];
+          if (categories && !categories.includes('spawns')) categories.push('spawns');
+        }
         npcs.set(Number(registro.id), registro);
         incluirNiveis(registro, pacote.habilidades);
       }
@@ -74,7 +81,7 @@
     for (const [npcId, itemId, preco] of pacote.comercio) {
       const npc = npcs.get(npcId), item = itens.get(itemId);
       if (!npc || !item) continue;
-      const valor = preco > 0 ? ' · ' + numero.format(preco) + ' adena' : ' · preço sob consulta';
+      const valor = preco > 0 ? ' · ' + numero.format(preco) + ' Adena' : ' · Price unavailable';
       vincular(npc, item, 'trade', item.name + valor);
       vincular(item, npc, 'trade', npc.name + valor);
     }
@@ -88,13 +95,13 @@
       limparDuplicados(receita, new Set([produtoId, ...materiais]));
       limparDuplicados(produto, new Set([id, ...materiais]));
       Object.assign(receita.facts ??= {}, {'Nível da receita': nivel, 'Chance da receita': chance + '%', 'MP da receita': mp});
-      vincular(receita, produto, 'craft', 'Produz ' + numero.format(quantidade) + ' × ' + produto.name);
+      vincular(receita, produto, 'craft', 'Produces ' + numero.format(quantidade) + ' × ' + produto.name);
       vincular(produto, receita, 'craft', receita.name + ' · ' + chance + '%');
       for (const [materialId, unidades] of ingredientes) {
         const material = itens.get(materialId);
         if (!material) continue;
         vincular(receita, material, 'craft', numero.format(unidades) + ' × ' + material.name);
-        vincular(material, receita, 'craft', 'Usado em ' + receita.name + ' · ' + numero.format(unidades) + ' un.');
+        vincular(material, receita, 'craft', 'Used in ' + receita.name + ' · ' + numero.format(unidades) + ' units');
       }
     }
     prontos.add(dados);
