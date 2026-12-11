@@ -49,6 +49,7 @@
     for (const list of byVersion.values()) list.sort(compareRecords);
     for (const l of part.loot || []) {
       if (!l || l.item == null || l.npc == null || !l.version || onlyVersion && l.version!==onlyVersion) continue;
+      if(playable.includes(l.version) && !window.AdenAcquisition.hasLoot(l.version,l.item,l.npc,normalize(l.method)))continue;
       for (const k of [key(l.version,'item',l.item),key(l.version,'npc',l.npc)]) {
         if (!relations.has(k)) relations.set(k,[]);
         relations.get(k).push(l);
@@ -186,6 +187,11 @@
   function icon(r,css='',level){
     const el=tag('span','record-mark mark-'+r.kind+' '+css);
     el.setAttribute('aria-hidden','true');
+    const portrait=r.kind==='class' && window.AdenClassPortrait?.get(r);
+    if(portrait){
+      const img=tag('img');img.alt='';img.loading=css==='hero-mark'?'eager':'lazy';img.src=portrait.src;
+      el.classList.add('class-portrait');el.title=portrait.caption;el.append(img);return el;
+    }
     if(window.AdenIcons?.apply(el,r.version,r.kind,r.id,level)){
       const desc=window.AdenIcons.info?.(r.version,r.kind,r.id,level);
       el.title=desc?.label ? text(desc.label) : 'Game icon';
@@ -230,7 +236,7 @@
     const p=params();
     return Boolean(family || subgroup || gradeFilter || $('minlevel').value || $('maxlevel').value ||
       $('method').value || category==='quest' && (p.has('race') || p.has('class')) ||
-      category!=='search' && p.has('tipo') && p.has('q'));
+      category!=='search' && p.has('tipo'));
   }
   function searchURL() {
     const q=$('query').value.trim();
@@ -238,13 +244,37 @@
   }
   function renderControls() {
     const types=$('types');types.replaceChildren();
+    const guides={
+      item:['1','Equipment & materials'],npc:['20388','Monsters, bosses & shops'],
+      skill:['3','Abilities by class'],quest:['401','Tasks & transfers'],class:['6','Races & professions']
+    };
     for(const [id,k] of Object.entries(kinds)) {
-      types.append(selected(localLink(k[0],url({tipo:id,q:$('query').value.trim()}),'chip'),category===id));
+      const choice=selected(localLink('',url({tipo:id,q:$('query').value.trim()}),'chip catalog-type'),category===id);
+      choice.setAttribute('aria-label',k[0]);
+      const [sample,hint]=guides[id];const record=index.get(key(version,id,sample));
+      if(record)choice.append(icon(record,'small-mark'));
+      choice.append(tag('strong','',k[0]),tag('small','',hint));types.append(choice);
+    }
+    const examples=$('hero-picks');examples.replaceChildren();
+    if(!archiveMode){
+      const picks=[['item','1','obtain'],['npc','20388','spawn-points'],['class','6','']];
+      for(const [kind,id,aba] of picks){
+        const record=index.get(key(version,kind,id));if(!record)continue;
+        if(!examples.childElementCount)examples.append(tag('span','','Try'));
+        examples.append(localLink(displayName(record),recordURL(version,kind,id,{aba}),''));
+      }
     }
     const options=families(), counts=countsForCategory(), chosen=familyName();
+    const races=category==='class' && options.find(f=>f.id==='racas');
+    $('family-label').textContent=races?'Race':'Category';
     const familiesEl=$('families');familiesEl.replaceChildren();
     $('facets').hidden=!options.length;
-    for(const f of options){
+    if(races){
+      for(const race of races.children || []){
+        const active=family===races.id && subtype===race.id;
+        familiesEl.append(selected(localLink(race.name,listURL({categoria:active?'':races.id,subtipo:active?'':race.id,p:''}),'family'),active));
+      }
+    }else for(const f of options){
       const active=family===f.id;
       const nextFamily=active?'':f.id;
       const next=listURL({categoria:nextFamily,subtipo:'',classe:'',grau:hasGrades(category,nextFamily)?gradeFilter:'',grupo:'',p:''});
@@ -253,7 +283,7 @@
       familiesEl.append(link);
     }
     const select=$('subtype');select.replaceChildren();const children=chosen?.children || [];
-    $('subtypes').hidden=!children.length;
+    $('subtypes').hidden=Boolean(races) || !children.length;
     if(children.length) {
       select.append(selectionPrompt('Choose subcategory'));
       for(const c of children){
@@ -272,6 +302,13 @@
     $('grade-field').hidden=!hasGrades(category,family);$('grade').value=gradeFilter;
     $('level-fields').hidden=['item','class'].includes(category);
     $('method-field').hidden=!['search','item','npc'].includes(category);
+    for(const option of $('method').options){
+      if(['shop','craft','quest','exchange'].includes(option.value))option.hidden=archiveMode || category==='npc';
+    }
+    const refineCount=[gradeFilter,$('minlevel').value || $('maxlevel').value,$('method').value,subgroup].filter(Boolean).length;
+    $('refine').hidden=$('grade-field').hidden && $('level-fields').hidden && $('method-field').hidden && !subgroup;
+    $('refine-count').textContent=refineCount?'· '+refineCount+' active':'';
+    if(refineCount)$('refine').open=true;
     $('group-filter').hidden=!subgroup;$('group-filter').textContent=subgroup+' ×';
     $('clear').hidden=!($('query').value || $('minlevel').value || $('maxlevel').value || $('method').value || gradeFilter || family || subgroup || category==='quest' && (params().has('race') || params().has('class')));
     $('clear').href=url({tipo:category==='search'?'item':category});
@@ -298,7 +335,9 @@
         const low=Number(levels[0]),high=Number(levels[1] || low);
         if(maxNum<minNum || high<minNum || low>maxNum)return false;
       }
-      return !method || linksFor(r).some(l=>normalize(l.method)===method);
+      if(!method)return true;
+      if(r.kind==='item' && !archiveMode)return window.AdenAcquisition.methods(r,linksFor(r)).has(method);
+      return r.kind==='npc' || r.kind==='item' ? linksFor(r).some(l=>normalize(l.method)===method) : false;
     });
     if(questState?.race)visibleRecords.sort((a,b)=>questRank(a)-questRank(b));
     if(q){
@@ -315,6 +354,7 @@
   }
   function renderList() {
     const results=$('results'),pager=$('pager');pager.replaceChildren();
+    results.classList.toggle('class-gallery',category==='class' && !archiveMode);
     if(loadStatus!=='ready'){
       $('total').textContent=label(version);$('current-range').textContent='';
       const failed=loadStatus==='error';
@@ -340,6 +380,13 @@
       if(r.kind==='quest' && questState?.race)meta[0]=window.AdenQuestFilters.resultLabel(version,r.id,questState);
       if(r.level!=null && r.level!=='')meta.push('Level '+r.level);
       if(r.region)meta.push(r.region);
+      if(r.kind==='class' && !archiveMode){
+        const race=r.facts?.['Raça'];
+        if(race)meta[0]=text(race);
+        const previous=(r.links || []).find(ref=>ref.kind==='class' && ref.label?.startsWith('Classe anterior'));
+        const parent=previous && index.get(key(r.version,'class',previous.id));
+        if(parent)meta.push('From '+displayName(parent));
+      }
       const branch=membership(r)[0];
       if(r.kind==='item' && branch){
         const [g,s]=branch.split('/');
@@ -442,6 +489,12 @@
     const box=section(r.kind==='item'?'Where to obtain':'Drop / Spoil');
     const items=linksFor(r), fromNPC=r.kind==='npc';
     if(!items.length){box.append(tag('p','statusline','No drops or spoil recorded for this entry in '+label(version)+'.'));return box;}
+    if(fromNPC && !archiveMode){
+      const distinct=new Map(items.map(entry=>[JSON.stringify([String(entry.item),normalize(entry.method)]),entry]));
+      box.append(batched([...distinct.values()],entry=>relatedRow(version,'item',entry.item,null,
+        normalize(entry.method)==='spoil'?'Spoil':'Drop',{aba:'obtain',alvo:r.id})));
+      return box;
+    }
     box.append(batched(items,entry=>{
       const id=fromNPC?entry.item:entry.npc,k=fromNPC?'item':'npc';
       const descr=[normalize(entry.method)==='spoil'?'Spoil':'Drop'];
@@ -498,7 +551,8 @@
     if(r.region)info.push(r.region);
     stack.append(tag('p','sheet-meta',info.join(' · ')));
     const picture=icon(r,'hero-mark',level ?? undefined);
-    if(imageInfo && ['raca','papel'].includes(imageInfo.type))stack.append(tag('p','image-origin',text(imageInfo.label)));
+    if(picture.classList.contains('class-portrait'))stack.append(tag('p','image-origin',picture.title));
+    else if(imageInfo && ['raca','papel'].includes(imageInfo.type))stack.append(tag('p','image-origin',text(imageInfo.label)));
     else if(picture.classList.contains('emblema-do-catalogo'))stack.append(tag('p','image-origin',picture.title));
     header.append(picture,stack);body.append(header);
     if(r.summary)body.append(tag('p','detail-summary',factsText(r.summary)));
@@ -508,8 +562,12 @@
     const skills=recordLinks.filter(ref=>ref.kind==='skill' && !['trade','craft'].includes(ref.section));
     const other=recordLinks.filter(ref=>ref.kind!=='skill' && !(r.kind==='quest' && !archiveMode && ref.kind==='class') && !['trade','craft'].includes(ref.section));
     const sets=r.kind==='item'?editionTax().sets?.[r.id] || []:[];
+    const itemGuide=r.kind==='item' && !archiveMode;
     const tabs=[['overview','Overview']];
-    if(['npc','item'].includes(r.kind))tabs.push(['drop','Drop / Spoil']);
+    if(itemGuide){
+      tabs.push(['obtain','How to obtain']);
+      if(tab==='drop')tab='obtain';
+    }else if(['npc','item'].includes(r.kind))tabs.push(['drop','Drop / Spoil']);
     if(r.kind==='npc' || r.coords?.length)tabs.push(['spawn-points','Spawn Points']);
     if(skills.length)tabs.push(['skills','Skills']);
     if(trade.length)tabs.push(['trade','Trade']);
@@ -524,10 +582,14 @@
     }
     body.append(nav);
     const grid=tag('div','sheet-grid'),details=tag('div','sheet-panel'),aside=tag('aside','sheet-aside');
-    const views={drop:()=>lootPanel(r),'spawn-points':()=>window.AdenSpawnMap.render(r,version),skills:()=>relatedPanel('Skills',skills),
+    const views={obtain:()=>window.AdenAcquisition.render(r,{
+      loot:linksFor(r),find:(kind,id)=>index.get(key(r.version,kind,id)),
+      displayName,relatedRow,batched,factsText,section,tag
+    }),drop:()=>lootPanel(r),'spawn-points':()=>window.AdenSpawnMap.render(r,version),skills:()=>relatedPanel('Skills',skills),
       trade:()=>relatedPanel('Trade',trade),crafting:()=>relatedPanel('Crafting',craft),'armor-sets':()=>setsPanel(sets),
       related:()=>relatedPanel('Related records',other)};
     if(tab==='overview'){
+      if(itemGuide)details.append(localLink('How to obtain '+displayName(r)+' →',recordURL(version,'item',r.id,{aba:'obtain'}),'side-link obtain-link'));
       const panel=section(level?'Base skill parameters':'Parameters');const table=facts(r);panel.append(table.children.length?table:tag('p','statusline','No parameters are recorded for this entry in this chronicle.'));
       details.append(panel);
       if(r.kind==='class' && !archiveMode)panel.append(localLink('Browse quests for this class →',url({tipo:'quest',class:r.id}),'side-link'));
@@ -610,7 +672,7 @@
       const part=lazy?await data.loadVersion(id):data;
       if(ticket!==loadTicket || version!==id)return false;
       if(!part || !Array.isArray(part.records))throw new Error('Chronicle data unavailable');
-      if(!archiveMode)await window.AdenDetalhes?.integrar(id,part);
+      if(!archiveMode)await Promise.all([window.AdenDetalhes?.integrar(id,part),window.AdenAcquisition.load(id)]);
       if(ticket!==loadTicket || version!==id)return false;
       const questFacts=taxonomy.editions?.[id]?.questFacts;
       if(questFacts)for(const r of part.records){
@@ -666,7 +728,8 @@
     gradeFilter=hasGrades(category,family) && ['none','d','c','b','a','s'].includes(p.get('grau'))?p.get('grau'):'';
     page=Math.max(1,Number.parseInt(p.get('p'),10) || 1);
     $('query').value=p.get('q') || '';$('minlevel').value=p.get('min') || '';$('maxlevel').value=p.get('max') || '';
-    $('method').value=['drop','spoil'].includes(p.get('method'))?p.get('method'):'';
+    const methods=archiveMode || category==='npc'?['drop','spoil']:['drop','spoil','shop','exchange','craft','quest'];
+    $('method').value=['item','npc','search'].includes(category) && methods.includes(p.get('method'))?p.get('method'):'';
     const name=p.has('ficha')?'ficha':p.get('tela')==='diario'?'diario':'catalogo';
     const requestedTab=p.get('aba');
     tab=Object.hasOwn(legacyTabs,requestedTab)?legacyTabs[requestedTab]:requestedTab || 'overview';
@@ -769,6 +832,6 @@
   window.addEventListener('popstate',event=>{clearTimeout(timer);fromLocation('restore',event.state?.adenY);});
   window.addEventListener('hashchange',()=>{if(location.hash.includes('='))fromLocation();});
   const initial=readRoute();
-  const filteredList=!initial.has('ficha') && !initial.has('tela') && ['categoria','subtipo','q','p','grupo','race','class'].some(key=>initial.has(key));
+  const filteredList=!initial.has('ficha') && !initial.has('tela') && ['tipo','categoria','subtipo','q','p','grupo','race','class'].some(key=>initial.has(key));
   fromLocation(filteredList?'list':'');
 })();

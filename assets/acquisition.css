@@ -1,0 +1,38 @@
+.acquisition .acq-group {
+  margin: .5rem 0;
+  border: 1px solid var(--line, #374b3d);
+  border-radius: .4rem;
+  overflow: clip;
+}
+.acq-summary {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding: .8rem 1rem;
+  color: var(--ink, #f3efe0);
+  background: #19271f;
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}
+.acq-summary::-webkit-details-marker {display:none}
+.acq-summary::before {content:'›'; color:#e4c389; transition:transform .15s}
+.acq-group[open] > .acq-summary::before {transform:rotate(90deg)}
+.acq-count {margin-left:auto; font-variant-numeric:tabular-nums; color:#ddc08a}
+.acq-group > :not(summary) {padding-inline: .85rem}
+.acq-group .related {flex-wrap:wrap; gap:.4rem .7rem}
+.acq-group .related-entry {min-width:0}
+.acq-group .related-info {white-space:normal}
+.acq-group .acq-map-link {font-size:.78rem; text-decoration:underline; text-underline-offset:.2rem}
+.acq-offer {padding-block:.75rem}
+.acq-note, .acq-empty {font-size:.9rem; line-height:1.5; color:#c1cabe; margin:.6rem 0}
+.acq-rolls {font-size:.78rem; margin:.2rem 0 .55rem; color:#c7c5b0}
+.acq-rolls summary {width:fit-content; cursor:pointer}
+.acq-rolls p {font-size:.78rem; margin:.2rem 0}
+.acq-loot-row + .acq-loot-row {border-top:1px solid var(--line,#374b3d)}
+.acq-loot-row .related {border-bottom:0}
+@media (max-width:600px) {
+  .acq-summary {padding:.7rem}
+  .acq-group > :not(summary) {padding-inline:.55rem}
+}
+@media (prefers-reduced-motion:reduce) {.acq-summary::before {transition:none}}
