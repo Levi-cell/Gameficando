@@ -32,8 +32,9 @@
 #tour-skip { color:var(--muted); border:0; background:transparent; text-decoration:underline; text-underline-offset:3px; padding:5px; }
 .tour-controls { margin-top:14px; justify-content:flex-end; }
 .tour-controls button { min-width:64px; }
-.class-portrait { background:linear-gradient(145deg,#33483a,#19251e); }
+.record-mark.class-portrait { display:block; position:relative; background:linear-gradient(145deg,#33483a,#19251e); }
 .class-portrait img { width:100%; height:100%; display:block; object-fit:contain; object-position:center; }
+.class-portrait > img { position:absolute; inset:0; }
 #results.class-gallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(145px,1fr)); gap:10px; }
 .class-gallery .record-row { display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start; gap:0; overflow:hidden; padding:0; border:1px solid var(--line); background:#1a261e; border-radius:5px; }
 .class-gallery .record-row:hover { border-color:#99835a; background:#223429; }
