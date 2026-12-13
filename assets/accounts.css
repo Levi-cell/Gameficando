@@ -1,0 +1,118 @@
+/* The catalog remains usable when the account service is offline. */
+.headinner:has(.account-link:not([hidden])) {gap:clamp(18px,3vw,44px)}
+.account-link {display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;
+  min-height:40px;padding:7px 16px;color:var(--gold-bright);border:1px solid #776647;
+  border-radius:5px;background:#232a20;text-decoration:none;font-size:14px;font-weight:600}
+.account-link:hover {color:var(--ink);background:#303b2d;border-color:var(--gold)}
+@media(max-width:1040px){
+  .headinner:has(.account-link:not([hidden])) .version span {display:none}
+  .headinner:has(.account-link:not([hidden])) .primary {gap:16px}
+}
+@media(max-width:920px){
+  .headinner:has(.account-link:not([hidden])) {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding-top:14px}
+  .headinner:has(.account-link:not([hidden])) .primary {grid-row:2;grid-column:1/-1;height:48px;gap:23px}
+  .headinner:has(.account-link:not([hidden])) .version {grid-column:2;grid-row:1}
+  .account-link {grid-row:2;grid-column:2;justify-self:end;z-index:1;min-height:34px;padding:5px 10px;font-size:13px}
+}
+@media(max-width:500px){
+  .headinner:has(.account-link:not([hidden])) .primary {gap:14px}
+  .headinner:has(.account-link:not([hidden])) .navitem {font-size:12px}
+  .account-link {padding:4px 9px;font-size:12px}
+  .account-link svg {display:none}
+}
+@media(max-width:385px){
+  .headinner:has(.account-link:not([hidden])) .primary {gap:10px}
+  .headinner:has(.account-link:not([hidden])) .count {display:none}
+  .account-link {padding:4px 6px}
+  .headinner:has(.account-link:not([hidden])) .navitem {font-size:11px}
+}
+
+/* Account pages */
+.account-page {background:radial-gradient(ellipse at 26% 15%,#263728,transparent 57%),var(--bg);
+  min-height:100svh;display:flex;flex-direction:column;padding-bottom:42px}
+.account-header {min-height:80px;display:flex;align-items:center;justify-content:space-between;
+  margin:0 auto 32px;width:min(1210px,91%);border-bottom:1px solid var(--line)}
+.backlink {font-weight:550;font-size:14px;text-decoration:none}
+.backlink span {margin-right:6px}
+.backlink:hover {text-decoration:underline}
+.gate {position:relative;margin:auto;display:grid;grid-template-columns:1fr 1.04fr;
+  width:min(1030px,91%);border:1px solid #475444;box-shadow:0 28px 90px #050d0966;
+  border-radius:10px;overflow:hidden;background:#17211c;min-height:590px}
+.vista {position:relative;display:flex;align-items:flex-end;justify-content:center;
+  background:linear-gradient(0deg,#0c1914 0%,#0b1610bb 22%,#0f171300 59%),url(aden.webp) 83% center/cover;
+  border-right:1px solid #4e543c}
+.framing {position:absolute;inset:16px;border:1px solid #e5c88e66;pointer-events:none}
+.framing:before,.framing:after {content:"";position:absolute;inset-inline:0;margin:auto;width:8px;height:8px;
+  background:var(--gold);box-shadow:0 0 0 4px #263528;transform:rotate(45deg)}
+.framing:before {top:-4px}.framing:after {bottom:-4px}
+.inscription {width:100%;text-align:center;margin-bottom:66px;color:var(--ink);text-shadow:0 2px 10px #060b08}
+.engraving {color:var(--gold-bright);font:700 11px/1.5 var(--ui);letter-spacing:.26em;text-transform:uppercase}
+.inscription .engraving {display:flex;align-items:center;justify-content:center;gap:16px}
+.inscription .engraving:before,.inscription .engraving:after {content:"";width:44px;height:1px;background:#e5c88eaa}
+.wordmark {font:clamp(44px,4.8vw,64px)/1.1 var(--letter);letter-spacing:-.055em;margin:9px 0 13px}
+.wordmark em {color:var(--gold-bright)}
+.chronicles {font:500 13px/1.4 var(--ui);color:#e0decd}
+.chronicles b {margin:0 9px;color:var(--gold)}
+.account-body {min-width:0;align-self:center;padding:40px clamp(32px,4.5vw,64px);overflow-wrap:anywhere}
+.account-body h1 {font:normal clamp(30px,3.2vw,39px)/1.13 var(--letter);letter-spacing:-.035em;margin:24px 0;color:var(--ink)}
+.account-body h2 {font:normal 22px/1.3 var(--letter);letter-spacing:-.02em;margin:28px 0 10px}
+.account-body p {font:14px/1.5 var(--ui);color:var(--muted);margin:0}
+.account-body .identity {font-size:16px;margin-top:-16px}
+.access-tabs {display:flex;gap:28px;border-bottom:1px solid #36473b}
+.access-tabs a {font-weight:600;font-size:14px;padding:4px 0 12px;text-decoration:none;color:var(--muted);
+  border-bottom:2px solid transparent;margin-bottom:-1px}
+.access-tabs a[aria-current],.access-tabs a:hover {color:var(--gold-bright);border-color:var(--gold)}
+.access-button {border:1px solid #67745f;border-radius:5px;width:100%;font:600 15px/1.3 var(--ui);min-height:46px;
+  display:flex;align-items:center;justify-content:center;gap:12px;color:var(--ink);background:transparent;text-decoration:none}
+.access-button:hover:enabled,.access-button:focus-visible {border-color:var(--gold)}
+.access-button.google {background:#f7f9f8;color:#1f2321;font-size:14px;font-weight:550}
+.google:disabled {opacity:.72}
+#google-note {font-size:12px;text-align:center;color:var(--muted);margin-top:7px}
+.divider {display:flex;align-items:center;gap:13px;color:var(--quiet);font-size:12px;margin:19px 0}
+.divider:before,.divider:after {content:"";flex:1;background:var(--line);height:1px}
+.access-form {display:grid;gap:16px}
+.access-field label {display:block;font-weight:550;font-size:14px;margin-bottom:6px}
+.input-box {position:relative}
+.input-box input {border-radius:5px;border:1px solid #49574a;background:#101813;font-size:16px;width:100%;
+  height:45px;padding:9px 13px;color:var(--ink)}
+.input-box input::placeholder {font-size:14px;color:#94a398}
+.input-box input[aria-invalid=true] {border-color:#d69b8b}
+.input-box:has(.reveal) input {padding-right:46px}
+.reveal {display:grid;place-items:center;position:absolute;right:1px;top:1px;width:43px;height:43px;
+  background:none;border:0;color:var(--muted)}
+.reveal svg {width:20px;height:20px}
+.reveal:hover {color:var(--gold)}
+.reveal[aria-pressed=false] .strike {display:none}
+.remember {display:flex;align-items:center;gap:9px;font-size:14px;color:var(--muted);cursor:pointer;width:fit-content}
+.remember input {accent-color:var(--gold);width:16px;height:16px;margin:0}
+.access-button.primary-action {background:var(--gold);color:#162015;border-color:var(--gold);margin-top:5px}
+.primary-action span {font-size:19px;line-height:1}
+.primary-action:enabled:hover {background:var(--gold-bright)}
+.feedback,.errorlist {list-style:none;margin:6px 0 0;padding:0;color:#ffc0ac;font:14px/1.45 var(--ui)}
+.account-body .feedback {margin:0 0 14px;border-left:2px solid var(--gold);padding:7px 12px;background:#233229;color:var(--ink)}
+.feedback.error {color:#ffc0ac;border-color:currentColor}
+.methods {font-size:14px;margin:0 0 24px}
+.methods div {padding:12px 0;display:flex;justify-content:space-between;border-bottom:1px solid var(--line)}
+.methods dt {display:flex;align-items:center;gap:8px}
+.methods dd {margin-left:10px;color:var(--gold-bright)}
+.logout,.account-body p + .access-button {margin-top:24px}
+@media(max-width:800px) {
+  .gate {grid-template-columns:1fr;width:min(94%,500px);min-height:0}
+  .account-page {padding-bottom:26px}
+  .account-header {min-height:68px;margin-bottom:20px}
+  .vista {height:120px;background-position:70% 21%;border:0;border-bottom:1px solid #5f624a}
+  .inscription {display:none}.framing {inset:9px}
+  .account-body {padding:22px clamp(19px,5vw,36px) 28px}
+  .account-body h1 {margin:19px 0}
+}
+@media(max-width:480px){
+  .account-header {margin-bottom:12px}
+  .account-header .brand strong {font-size:18px}
+  .backlink {font-size:12px}
+  .vista {height:88px;background-position:81% 18%}
+  .divider {margin:15px 0}
+  .access-form {gap:13px}
+}
+@media(max-width:350px){
+  .account-header .sigil {display:none}
+}

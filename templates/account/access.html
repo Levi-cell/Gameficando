@@ -1,0 +1,30 @@
+<nav class="access-tabs" aria-label="Account access">
+  <a href="{% url 'account_login' %}?next={{ catalog_url|urlencode }}" {% if not joining %}aria-current="page"{% endif %}>Sign in</a>
+  <a href="{% url 'account_signup' %}?next={{ catalog_url|urlencode }}" {% if joining %}aria-current="page"{% endif %}>Create account</a>
+</nav>
+<h1>{% if joining %}Create your account{% else %}Welcome back{% endif %}</h1>
+<form method="post" action="{% url 'google_login' %}" class="google-form">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ catalog_url }}">
+  <button type="submit" class="access-button google" data-busy="Opening Google…" {% if not google_enabled %}disabled aria-describedby="google-note"{% endif %}>
+    {% include 'account/google-mark.html' %} Continue with Google
+  </button>
+  {% if not google_enabled %}<p id="google-note">Google sign-in is temporarily unavailable.</p>{% endif %}
+</form>
+<div class="divider">or continue with email</div>
+<form method="post" action="{% if joining %}{% url 'account_signup' %}{% else %}{% url 'account_login' %}{% endif %}" class="access-form">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ catalog_url }}">
+  {% if form.non_field_errors %}
+    <div role="alert">
+      {{ form.non_field_errors }}
+      {% if google_enabled and not joining %}<p>If you originally signed up with Google, use Continue with Google.</p>{% endif %}
+    </div>
+  {% endif %}
+  {% for field in form %}
+    {% if field.is_hidden %}{{ field }}
+    {% elif field.name == "remember" %}<label class="remember">{{ field }} Remember me</label>
+    {% else %}{% include 'account/field.html' %}{% endif %}
+  {% endfor %}
+  <button class="access-button primary-action" data-busy="{% if joining %}Creating account…{% else %}Signing in…{% endif %}" type="submit">{% if joining %}Create account{% else %}Sign in{% endif %}<span aria-hidden="true">→</span></button>
+</form>

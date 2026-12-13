@@ -1,0 +1,26 @@
+{% extends "account/base.html" %}
+{% block title %}My account{% endblock %}
+{% block content %}
+  <span class="engraving">My account</span>
+  <h1>{{ user.display_name }}</h1>
+  <p class="identity">{{ user.email }}</p>
+  <h2>Sign-in methods</h2>
+  <dl class="methods">
+    <div><dt>Email and password</dt><dd>{% if user.has_usable_password %}Enabled{% else %}Not set{% endif %}</dd></div>
+    <div><dt>{% include 'account/google-mark.html' %} Google</dt><dd>{% if google_connected %}Connected{% elif google_enabled %}Not connected{% else %}Unavailable{% endif %}</dd></div>
+  </dl>
+  {% if google_enabled and user.has_usable_password and not google_connected %}
+  <form method="post" class="access-form" action="{% url 'connect_google' %}">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ catalog_url }}">
+    <p>Confirm your password, then choose the Google account with this email address.</p>
+    {% include 'account/field.html' with field=form.password %}
+    <button type="submit" class="access-button google" data-busy="Opening Google…">{% include 'account/google-mark.html' %} Connect Google</button>
+  </form>
+  {% endif %}
+  <form class="logout" method="post" action="{% url 'account_logout' %}">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ catalog_url }}">
+    <button class="access-button" type="submit" data-busy="Signing out…">Sign out</button>
+  </form>
+{% endblock %}
