@@ -8,23 +8,35 @@ from allauth.socialaccount.models import SocialAccount
 from allauth.socialaccount.providers.base import AuthProcess
 from django.conf import settings
 from django.contrib.auth.decorators import login_required
-from django.http import JsonResponse
+from django.http import HttpResponse, JsonResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.views.decorators.debug import sensitive_post_parameters
-from django.views.decorators.http import require_GET, require_POST
+from django.views.decorators.http import require_GET, require_POST, require_safe
 
 from .forms import ConnectForm
+from .navigation import catalog_destination, sign_in_url
 
 
 def catalog_return(request):
     # Only the catalog and its deep links are valid return destinations.
-    target = request.POST.get("next") or request.GET.get("next") or "/"
-    return target if target == "/" or target.startswith("/?") else "/"
+    return catalog_destination(request.POST.get("next") or request.GET.get("next"))
 
 
 def auth_context(request):
     return {"google_enabled": settings.GOOGLE_LOGIN_ENABLED, "catalog_url": catalog_return(request)}
+
+
+@require_safe
+def catalog_access(request):
+    """Nginx auth_request must never see a redirect or an anonymous 200."""
+    if request.user.is_authenticated:
+        return HttpResponse(status=204)
+    # Forward only catalog links, never an arbitrary URL or a data file.
+    original = request.headers.get("X-Original-URI", "")
+    response = HttpResponse(status=401)
+    response["X-Aden-Login"] = sign_in_url(original if len(original) <= 1024 else "/")
+    return response
 
 
 @require_GET
@@ -48,7 +60,8 @@ def google_start(request):
     if request.user.is_authenticated:
         return redirect("profile")
     provider = get_adapter(request).get_provider(request, "google")
-    return provider.redirect(request, process=AuthProcess.LOGIN, next_url=catalog_return(request))
+    return provider.redirect(request, process=AuthProcess.LOGIN, next_url=catalog_return(request),
+                             data={"signup": request.POST.get("intent") == "signup"})
 
 
 @sensitive_post_parameters("password")

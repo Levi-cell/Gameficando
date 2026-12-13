@@ -1,6 +1,6 @@
 # Contas da Aden Library
 
-A biblioteca continua pública. O link **Sign in** aparece quando o serviço de contas responde em `/accounts/session/`. Abrir o HTML diretamente mantém a consulta offline, sem autenticação. O Hunting Journal continua no navegador e não é sincronizado com a conta.
+A biblioteca exige login para abrir o catálogo, as fichas e os arquivos de dados. Sirva o projeto pelo Django em desenvolvimento e pelo Nginx com validação de sessão em produção. Cópias locais dos arquivos e repositórios públicos não têm esse controle de acesso. O Hunting Journal continua no navegador e não é sincronizado com a conta.
 
 ## Rodar neste computador
 
@@ -17,9 +17,9 @@ $pgBin = "$env:LOCALAPPDATA\Hunter\PostgreSQL-17\pgsql\bin"
 Em outra instalação, primeiro crie o ambiente com `python -m venv .venv` e rode `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`. Informe em `$pgBin` o diretório dos binários do PostgreSQL. A primeira execução do script cria o arquivo local `.env` com segredos aleatórios. Se já houver uma configuração, o script não a sobrescreve. Para parar a instância local, use `.\scripts\local-postgres.ps1 -PgBin $pgBin -Stop`.
 
 - [Catálogo](http://127.0.0.1:8027/) · [Entrar](http://127.0.0.1:8027/accounts/login/) · [Criar conta](http://127.0.0.1:8027/accounts/signup/) · [Minha conta](http://127.0.0.1:8027/accounts/)
-- O cadastro nativo pede nome opcional, e-mail, senha com 10 ou mais caracteres e confirmação. A sessão começa após o cadastro. A configuração segue a fase beta do Hunter, sem envio de e-mail, validação de caixa postal ou recuperação de senha por e-mail.
+- O cadastro nativo pede nome opcional, e-mail, senha com 10 ou mais caracteres e confirmação. Após criar a conta, o usuário recebe a confirmação na tela de login. Só a autenticação abre a sessão e encaminha ao catálogo. A configuração segue a fase beta do Hunter, sem envio de e-mail, validação de caixa postal ou recuperação de senha por e-mail.
 - Um jogador com conta nativa deve entrar com senha e abrir **My account → Connect Google**. Ele confirma a senha e seleciona uma conta Google verificada com o mesmo e-mail em até cinco minutos. A coincidência de e-mails sozinha não vincula contas.
-- O primeiro acesso com Google cadastra o jogador se o e-mail estiver disponível. Os próximos acessos usam o identificador da conta Google. O Aden não guarda os tokens de acesso ou atualização.
+- Use **Create account → Sign up with Google** para cadastrar o jogador e **Sign in with Google** para entrar. O primeiro cadastro volta à tela de login com a confirmação. O identificador Google determina a conta nos acessos seguintes. O Aden não guarda os tokens de acesso ou atualização.
 
 ## Login com o Google
 
@@ -48,7 +48,7 @@ Defina `GOOGLE_CLIENT_ID` e `GOOGLE_CLIENT_SECRET` no ambiente do servidor ou no
 
 ## Publicação
 
-- Mantenha o Python, o arquivo `.env`, os certificados, os scripts e o diretório `DataBase` fora da raiz pública. Sirva somente `index.html`, `biblioteca.js`, `biblioteca.css`, `assets/`, `data/` e os arquivos públicos de `acervo/`.
+- Mantenha o Python, o arquivo `.env`, os certificados, os scripts e o diretório `DataBase` fora da raiz pública. Inclua o arquivo de regras `aden/catalog.nginx` no servidor HTTPS no lugar do antigo bloco estático `location /`. O módulo `auth_request` valida a sessão a cada solicitação privada. A lista pública cobre apenas os recursos de apresentação das telas de acesso. Mantenha a compressão estática sincronizada com a versão publicada.
 - Use o modelo `aden/settings.example` para definir as variáveis do serviço com uma chave Django exclusiva. O usuário do PostgreSQL da aplicação deve ter permissões restritas ao Aden. A conexão remota exige `verify-full` e a cadeia de certificados do RDS.
 - Confira o banco e as operações com `python manage.py migrate --plan`. Aplique as migrações Django com `python manage.py migrate` no banco `aden_library`. Elas tratam apenas de autenticação e sessões. O DDL do catálogo continua separado.
 - Execute `python manage.py check --deploy`. Em Linux, use o servidor WSGI `gunicorn aden.wsgi:application --bind 127.0.0.1:8027`. Encaminhe `/accounts/` para esse serviço via HTTPS, sem cache. Se `DJANGO_TRUST_PROXY=true`, o proxy deve sobrescrever `Host`, `X-Forwarded-Proto` e `X-Real-IP` com valores confiáveis. Mantenha a porta interna privada.

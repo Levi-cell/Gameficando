@@ -12,9 +12,24 @@ from django.shortcuts import redirect
 from django.utils.crypto import constant_time_compare
 
 from .models import User
+from .navigation import catalog_destination, sign_in_url
 
 
 class AccountAdapter(DefaultAccountAdapter):
+    def pre_login(self, request, user, *, signup, redirect_url, signal_kwargs, **kwargs):
+        response = super().pre_login(request, user, signup=signup, redirect_url=redirect_url,
+                                     signal_kwargs=signal_kwargs, **kwargs)
+        if response is not None or not signup:
+            return response
+        # Both signup paths reach this hook after saving the account, before login().
+        google = (signal_kwargs or {}).get("sociallogin") is not None
+        method = "Google" if google else "your email and password"
+        messages.success(request, f"Account created successfully. Sign in with {method} to open the catalog.")
+        return redirect(sign_in_url(redirect_url))
+
+    def post_login(self, request, user, *, redirect_url, **kwargs):
+        return super().post_login(request, user, redirect_url=catalog_destination(redirect_url), **kwargs)
+
     def add_message(self, request, level, message_template=None, *args, **kwargs):
         # The catalog is static and does not consume Django flash messages.
         if message_template in {"account/messages/logged_in.txt", "account/messages/logged_out.txt"}:
@@ -46,11 +61,17 @@ class GoogleAdapter(DefaultSocialAccountAdapter):
             reject(request, "Google could not verify this account.")
         if sociallogin.state.get("process") == "connect":
             self.link(request, sociallogin)
+        joining = (sociallogin.state.get("data") or {}).get("signup")
         if sociallogin.is_existing:
+            if joining:
+                reject(request, "This Google account is already registered. Sign in with Google.")
             return
         email = self.verified_email(request, sociallogin)
         if User.objects.filter(email__iexact=email).exists():
             reject(request, "Sign in with your password first, then connect Google in My account.")
+        if not joining:
+            messages.info(request, "Create your account with Google first, then sign in.")
+            raise ImmediateHttpResponse(redirect("account_signup"))
 
     @staticmethod
     def verified_email(request, sociallogin):

@@ -20,7 +20,6 @@
   {% endif %}
   <form class="logout" method="post" action="{% url 'account_logout' %}">
     {% csrf_token %}
-    <input type="hidden" name="next" value="{{ catalog_url }}">
     <button class="access-button" type="submit" data-busy="Signing out…">Sign out</button>
   </form>
 {% endblock %}

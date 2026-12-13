@@ -1,0 +1,36 @@
+# Include inside the HTTPS server for Aden, alongside the /accounts/ proxy.
+# Default to private, including compressed files and future catalog resources.
+location = /_aden_session {
+    internal;
+    proxy_pass http://127.0.0.1:8027/accounts/catalog-access/;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Original-URI $request_uri;
+    proxy_pass_request_body off;
+    proxy_set_header Content-Length "";
+    proxy_cache off;
+    proxy_connect_timeout 4s;
+    proxy_read_timeout 10s;
+    access_log off;
+}
+
+location ~ ^/(?:biblioteca\.css|assets/(?:accounts\.(?:css|js)|aden-sigil\.svg|aden\.webp))$ {
+    try_files $uri =404;
+}
+
+location / {
+    auth_request /_aden_session;
+    auth_request_set $aden_login $upstream_http_x_aden_login;
+    error_page 401 = @aden_signin;
+    add_header Cache-Control "private, no-store" always;
+    add_header X-Content-Type-Options nosniff always;
+    try_files $uri $uri/ =404;
+}
+
+location @aden_signin {
+    add_header Cache-Control "private, no-store" always;
+    add_header X-Content-Type-Options nosniff always;
+    return 302 $aden_login;
+}

@@ -2,21 +2,21 @@
   'use strict';
   const link = document.getElementById('account-link');
   if (link) {
-    if (!['http:', 'https:'].includes(location.protocol)) return;
+    // Server authorization protects every request. Revalidate open tabs on
+    // return, including pages restored from the browser's back/forward cache.
     const refresh = async () => {
       try {
         const response = await fetch('/accounts/session/', {
           headers: {Accept: 'application/json'}, cache: 'no-store', credentials: 'same-origin'
         });
-        if (!response.ok || !response.headers.get('Content-Type')?.includes('application/json')) return;
-        const {authenticated} = await response.json();
-        if (typeof authenticated !== 'boolean') return;
-        link.querySelector('span').textContent = authenticated ? 'My account' : 'Sign in';
-        link.href = authenticated ? '/accounts/' : '/accounts/login/';
-        link.hidden = false;
+        if (response.ok && (await response.json()).authenticated === true) {
+          document.documentElement.style.visibility = '';
+          return;
+        }
       } catch {
-        // The library also runs from static hosting without an account server.
+        // A restored page must stay hidden until the server confirms access.
       }
+      location.replace('/accounts/login/');
     };
     const setReturn = () => {
       const url = new URL(link.href);
@@ -26,8 +26,13 @@
     link.addEventListener('click', setReturn);
     link.addEventListener('pointerdown', setReturn);
     link.addEventListener('focus', setReturn);
+    const hide = () => { document.documentElement.style.visibility = 'hidden'; };
+    window.addEventListener('pagehide', hide);
     window.addEventListener('pageshow', event => { if (event.persisted) refresh(); });
-    refresh();
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) hide();
+      else refresh();
+    });
     return;
   }
 

@@ -63,11 +63,11 @@ class GoogleFlowTests(TestCase):
             self.fail(f"Unexpected external request: {method} {url}")
         return response
 
-    def start(self, *, connect=False):
+    def start(self, *, connect=False, signup=False):
         if connect:
             response = self.client.post(self.connect_path, {"password": self.password})
         else:
-            response = self.client.post(self.login_path, {"process": "login"})
+            response = self.client.post(self.login_path, {"intent": "signup" if signup else "login"})
         self.assertEqual(response.status_code, 302)
         redirect = urlsplit(response["Location"])
         self.assertEqual(redirect.hostname, "accounts.google.com")
@@ -83,7 +83,7 @@ class GoogleFlowTests(TestCase):
     def finish(self, **kwargs):
         callback = self.start(**kwargs)
         self.http.reset_mock()
-        self.client.get(self.callback_path, callback)
+        self.result = self.client.get(self.callback_path, callback)
         self.assertEqual(self.http.call_count, 2)
         self.assertFalse(SocialToken.objects.exists())
         for token in ("mock-access-token", "mock-refresh-token"):
@@ -119,20 +119,31 @@ class GoogleFlowTests(TestCase):
         self.assertFalse(get_user_model().objects.exists())
 
     def test_google_signup_and_returning_login_reuse_one_user(self):
-        callback = self.finish()
+        self.finish()
+        self.assertRedirects(self.result, "/accounts/signup/", fetch_redirect_response=False)
+        self.assertFalse(get_user_model().objects.exists())
+        self.assertNotIn(SESSION_KEY, self.client.session)
+        self.client.get("/accounts/signup/")
+        callback = self.finish(signup=True)
+        self.assertRedirects(self.result, "/accounts/login/", fetch_redirect_response=False)
+        self.assertContains(self.client.get("/accounts/login/"), "Account created successfully. Sign in with Google")
         user = get_user_model().objects.get(email=self.email)
         self.assertFalse(user.has_usable_password())
         self.assertTrue(EmailAddress.objects.filter(user=user, email=self.email, verified=True).exists())
-        self.assertEqual(self.client.session[SESSION_KEY], str(user.pk))
-        self.assertEqual(self.client.get("/accounts/").status_code, 200)
+        self.assertNotIn(SESSION_KEY, self.client.session)
+        self.assertIsNone(user.last_login)
+        self.assertEqual(self.client.get("/accounts/catalog-access/").status_code, 401)
 
         self.http.reset_mock()
         self.client.get(self.callback_path, callback)
         self.http.assert_not_called()
 
-        self.client.logout()
+        self.finish(signup=True)
+        self.assertNotIn(SESSION_KEY, self.client.session)
         self.finish()
+        self.assertRedirects(self.result, "/", fetch_redirect_response=False)
         self.assertEqual(self.client.session[SESSION_KEY], str(user.pk))
+        self.assertEqual(self.client.get("/accounts/catalog-access/").status_code, 204)
         self.assertEqual(get_user_model().objects.count(), 1)
         account = SocialAccount.objects.get()
         self.assertEqual((account.provider, account.uid, account.user_id), ("google", self.uid, user.pk))
@@ -173,7 +184,7 @@ class GoogleFlowTests(TestCase):
 
     def test_unverified_google_email_cannot_create_user(self):
         self.verified = False
-        self.finish()
+        self.finish(signup=True)
         self.assertFalse(get_user_model().objects.exists())
         self.assertNotIn(SESSION_KEY, self.client.session)
 

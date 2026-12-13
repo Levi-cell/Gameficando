@@ -1,4 +1,4 @@
-"""Aden Library accounts. The public catalog remains static."""
+"""Aden Library accounts. Catalog access requires an authenticated session."""
 import os
 import sys
 from pathlib import Path
@@ -92,7 +92,7 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 LOGIN_URL = "account_login"
 LOGIN_REDIRECT_URL = "/"
-LOGOUT_REDIRECT_URL = "/"
+LOGOUT_REDIRECT_URL = "account_login"
 ACCOUNT_USER_MODEL_USERNAME_FIELD = None
 ACCOUNT_LOGIN_METHODS = {"email"}
 ACCOUNT_SIGNUP_FIELDS = ["email*", "password1*", "password2*"]

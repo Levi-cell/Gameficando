@@ -1,4 +1,4 @@
-/* The catalog remains usable when the account service is offline. */
+/* Account navigation inside the private catalog. */
 .headinner:has(.account-link:not([hidden])) {gap:clamp(18px,3vw,44px)}
 .account-link {display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;
   min-height:40px;padding:7px 16px;color:var(--gold-bright);border:1px solid #776647;
@@ -90,6 +90,7 @@
 .primary-action:enabled:hover {background:var(--gold-bright)}
 .feedback,.errorlist {list-style:none;margin:6px 0 0;padding:0;color:#ffc0ac;font:14px/1.45 var(--ui)}
 .account-body .feedback {margin:0 0 14px;border-left:2px solid var(--gold);padding:7px 12px;background:#233229;color:var(--ink)}
+.feedback.success {color:#c0efcb;border-color:#86c59b;background:#203c2d;border-radius:4px}
 .feedback.error {color:#ffc0ac;border-color:currentColor}
 .methods {font-size:14px;margin:0 0 24px}
 .methods div {padding:12px 0;display:flex;justify-content:space-between;border-bottom:1px solid var(--line)}

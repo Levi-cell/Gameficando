@@ -9,7 +9,7 @@ class AccountRoutes:
     """Keep allauth's URL names available without exposing unused account tools."""
 
     routes = {
-        "profile", "account_session", "account_login", "account_logout", "account_signup",
+        "profile", "account_session", "catalog_access", "account_login", "account_logout", "account_signup",
         "account_inactive", "google_start", "google_callback", "connect_google",
         "socialaccount_login_cancelled", "socialaccount_login_error",
     }

@@ -6,8 +6,9 @@
 <form method="post" action="{% url 'google_login' %}" class="google-form">
   {% csrf_token %}
   <input type="hidden" name="next" value="{{ catalog_url }}">
+  <input type="hidden" name="intent" value="{% if joining %}signup{% else %}login{% endif %}">
   <button type="submit" class="access-button google" data-busy="Opening Google…" {% if not google_enabled %}disabled aria-describedby="google-note"{% endif %}>
-    {% include 'account/google-mark.html' %} Continue with Google
+    {% include 'account/google-mark.html' %} {% if joining %}Sign up{% else %}Sign in{% endif %} with Google
   </button>
   {% if not google_enabled %}<p id="google-note">Google sign-in is temporarily unavailable.</p>{% endif %}
 </form>
@@ -18,7 +19,7 @@
   {% if form.non_field_errors %}
     <div role="alert">
       {{ form.non_field_errors }}
-      {% if google_enabled and not joining %}<p>If you originally signed up with Google, use Continue with Google.</p>{% endif %}
+      {% if google_enabled and not joining %}<p>If you originally signed up with Google, use Sign in with Google.</p>{% endif %}
     </div>
   {% endif %}
   {% for field in form %}

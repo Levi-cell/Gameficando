@@ -9,13 +9,15 @@
   <title>{% block title %}Account{% endblock %} · Aden Library</title>
   <link rel="icon" href="/assets/aden-sigil.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/biblioteca.css?v=5">
-  <link rel="stylesheet" href="/assets/accounts.css?v=1">
-  <script src="/assets/accounts.js?v=1" defer></script>
+  <link rel="stylesheet" href="/assets/accounts.css?v=2">
+  <script src="/assets/accounts.js?v=2" defer></script>
 </head>
 <body class="account-page">
   <header class="account-header">
-    <a class="brand" href="{{ catalog_url }}"><span class="sigil" aria-hidden="true"><i></i></span><span><strong>Aden Library</strong><small>Lineage II</small></span></a>
+    <div class="brand"><span class="sigil" aria-hidden="true"><i></i></span><span><strong>Aden Library</strong><small>Lineage II</small></span></div>
+    {% if user.is_authenticated %}
     <a class="backlink" href="{{ catalog_url }}"><span aria-hidden="true">←</span> Back to catalog</a>
+    {% endif %}
   </header>
   <main class="gate">
     <div class="vista" aria-hidden="true">
